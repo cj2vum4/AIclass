@@ -1,0 +1,54 @@
+/* 2026-11-29 第一天 6 小時版：與 3H 同一套主視覺（紫色），只補幾種新頁型 */
+body[data-deck="6H"]{--hue:#7c5cff;--hue-ink:#5537d8}
+.pausebar{display:inline-block;align-self:flex-start;font-size:26px;font-weight:700;color:#fff;background:var(--hue);border-radius:999px;padding:6px 22px;margin-bottom:12px}
+.ask3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:26px}
+.ask3 .q{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 32px}
+.ask3 .q .k{font:700 64px/1 var(--num);color:var(--hue)}
+.ask3 .q h3{font-size:36px;margin:12px 0 8px}
+.ask3 .q p{font-size:28px;line-height:1.5;margin:0}
+.qrbox{display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:center;margin-top:auto;margin-bottom:auto}
+.qrbox img{width:500px;height:500px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.15);background:#fff}
+.flow.dataflow .fs{padding:40px 22px}
+.flow.dataflow .fi{font-size:84px}
+.flow.dataflow .fi .svgi{width:84px;height:84px}
+.flow.dataflow .fs h3{font-size:38px}
+.flow.dataflow .fs p{font-size:29px}
+/* 深色插圖頁：左文右圖（插圖取自講師原 AI agent 教材） */
+.art2{display:grid;grid-template-columns:1fr 820px;gap:64px;align-items:center;margin-top:auto;margin-bottom:auto}
+.art2 .pic img{width:820px;max-height:820px;object-fit:cover;border-radius:28px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8);display:block}
+.art2 h2{font-size:64px;margin-bottom:24px}
+.art2 .lead{font-size:40px!important;line-height:1.55;color:#fff!important;margin:0 0 26px}
+.art2 .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);box-shadow:none}
+.art2 .card h3{color:#fff}.art2 .card p{color:var(--mist)}
+.codebox{font-family:var(--mono);background:var(--night-2);color:#d6e2ff;border-radius:22px;padding:30px 36px;font-size:23px;line-height:1.5;white-space:pre;margin:0}
+.promptbox{background:#fff;border:3px solid var(--hue);border-radius:24px;padding:36px 44px;font-size:40px;line-height:1.6;color:var(--ink);position:relative}
+.promptbox::before{content:"prompt";position:absolute;top:-18px;left:30px;background:var(--hue);color:#fff;font-size:20px;font-weight:700;padding:2px 14px;border-radius:999px}
+.stat2{display:flex;gap:40px;align-items:flex-end;margin:10px 0 34px}
+.stat2 .n{font:700 150px/1 var(--num);color:var(--hue)}
+.stat2 .n.lo{color:var(--soft)}
+.stat2 .l{font-size:30px;color:var(--muted);margin-bottom:22px}
+.mcpmap{display:grid;grid-template-columns:300px 80px 420px 80px 1fr;align-items:center;gap:0;margin-top:20px}
+.mcpmap .mmbox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;text-align:center}
+.mcpmap .mmbox h3{font-size:40px;margin:6px 0}
+.mcpmap .mmbox p{font-size:24px;margin:0;color:var(--muted)}
+.mcpmap .mmbox.core{border:3px solid var(--hue);background:var(--hue-soft)}
+.mcpmap .mmarr{text-align:center;font-size:48px;color:var(--soft)}
+.mcpmap .mmapis{display:grid;gap:14px}
+.mcpmap .mmapis div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 22px;font-size:26px}
+.mcpmap .mmapis b{font-size:28px;margin-right:12px}
+.groupphoto{text-align:center;justify-content:center;align-items:center}
+.groupphoto h1{font-size:150px!important;margin:0}
+.groupphoto .cam{font-size:120px;line-height:1;margin-bottom:20px;color:var(--hue)}
+.groupphoto .cam .svgi{width:150px;height:150px}
+/* 討論頁（第三版）：每頁一個問題＋進行方式 */
+.talkslide{background:radial-gradient(1100px 760px at 100% 0%,var(--hue-soft),transparent 70%),var(--paper)}
+.talkslide .kick{font-size:26px;font-weight:700;color:var(--hue-ink);background:var(--hue-soft);margin-bottom:18px}
+.talkslide h2.tq{font-size:76px;line-height:1.3;margin:auto 0 0;max-width:1640px}
+.talkslide .tsub{font-size:38px;line-height:1.5;color:var(--muted);margin:26px 0 0;max-width:1640px}
+.talkslide .tfollow{font-size:32px;line-height:1.5;color:var(--hue-ink);font-weight:700;margin:22px 0 0;padding-left:22px;border-left:6px solid var(--hue)}
+.tsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:auto 0 0}
+.tsteps .ts{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 28px}
+.tsteps .k{flex:0 0 auto;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--hue);color:#fff;font:700 30px/1 var(--num)}
+.tsteps p{font-size:28px;line-height:1.45;margin:0}
+.talkslide .dmin{font-size:24px;color:var(--muted);margin:16px 0 0}
+.talkslide h2.tq,.talkslide .tsub{text-wrap:balance}

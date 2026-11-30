@@ -67,7 +67,7 @@
       if (s.classList.contains('procslide')) {
         const prev = s.style.cssText; s.style.cssText += ';display:flex;visibility:hidden';
         let f = 1;
-        const over = () => [...s.querySelectorAll('li')].some((li) => li.getBoundingClientRect().bottom - s.getBoundingClientRect().top > 1040);
+        const over = () => [...s.querySelectorAll('li')].some((li) => (li.getBoundingClientRect().bottom - s.getBoundingClientRect().top) / SC() > 1040);
         while (over() && f > 0.82) { f -= 0.03; s.style.setProperty('--fit', f.toFixed(2)); }
         s.style.cssText = prev + (f < 1 ? `;--fit:${f.toFixed(2)}` : '');
       }
@@ -75,6 +75,8 @@
       s.querySelectorAll('.break .clock').forEach(ringify);
     });
   }
+  // 2026-11-29：量測值換回舞台座標（視窗不是 1920 寬時，舞台被縮放，否則會誤判成放得下而放太大）
+  function SC() { const st = document.getElementById('stage'); return (st && st.getBoundingClientRect().width / 1920) || 1; }
   function grow(s) {
     // 內容太少的一般頁：主要區塊放大到接近舞台（最多 1.4 倍），不讓內容縮在中間
       if (!s.matches('.live-slide,.shot,.stepslide,.procslide,.troubleslide,.cover,.section,.break,.taskintro,.ice,.split')) {
@@ -83,7 +85,7 @@
           const prev = s.style.cssText; s.style.cssText += ';display:flex;visibility:hidden';
           const top = s.getBoundingClientRect().top;
           const ok = () => { const r = blk.getBoundingClientRect(); const last = s.lastElementChild.classList.contains('notes') ? s.lastElementChild.previousElementSibling : s.lastElementChild;
-            return (last.getBoundingClientRect().bottom - top) < 935 && r.right - s.getBoundingClientRect().left < 1800 && blk.scrollWidth <= blk.clientWidth + 2; };
+            return (last.getBoundingClientRect().bottom - top) / SC() < 935 && (r.right - s.getBoundingClientRect().left) / SC() < 1800 && blk.scrollWidth <= blk.clientWidth + 2; };
           let z = 1;
           if (!ok()) {  // 太滿：縮小到放得下（最低 0.75 倍）
             while (z > 0.75 && !ok()) { z -= 0.03; blk.style.zoom = z.toFixed(2); }
@@ -155,6 +157,9 @@
   }
 
   /* ---------- 換頁 ---------- */
+  // 2026-11-29：標了 .hide 的頁（步驟清單、卡關頁等）翻頁時略過；按 V 切換顯示。總覽與跳頁仍看得到。
+  function skipped(i) { return slides[i] && slides[i].classList.contains('hide') && !document.body.classList.contains('show-hidden'); }
+  function step(d) { let i = cur + d; while (i >= 0 && i < slides.length && skipped(i)) i += d; if (i >= 0 && i < slides.length) show(i); }
   function show(i) {
     cur = Math.max(0, Math.min(slides.length - 1, i));
     timers.forEach(clearTimeout); timers = [];
@@ -301,7 +306,7 @@
     ov.innerHTML = '';
     slides.forEach((s, i) => {
       const th = document.createElement('div');
-      th.className = 'th' + (i === cur ? ' cur' : '');
+      th.className = 'th' + (i === cur ? ' cur' : '') + (s.classList.contains('hide') ? ' hid' : '');
       const mini = s.cloneNode(true);
       mini.classList.add('active', 'mini'); mini.classList.remove('play');
       mini.style.display = 'flex';
@@ -321,9 +326,10 @@
   function chrome() {
     const add = (id, html) => { if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; if (html) d.innerHTML = html; document.body.appendChild(d); } };
     add('notespanel'); add('laser'); add('toast');
-    add('keyhelp', '<b>← →</b>上一頁／下一頁<br><b>數字 Enter</b>跳到該頁<br><b>O</b>總覽　<b>F</b>全螢幕　<b>B</b>黑畫面<br><b>Z</b>放大紅框（或雙擊截圖）<br><b>S</b>截圖聚光開關<br><b>L</b>雷射筆<br><b>R</b>重播本頁動畫<br><b>N</b>備忘稿　<b>P</b>講者視窗');
+    add('keyhelp', '<b>← →</b>上一頁／下一頁<br><b>數字 Enter</b>跳到該頁<br><b>O</b>總覽　<b>F</b>全螢幕　<b>B</b>黑畫面<br><b>Z</b>放大紅框（或雙擊截圖）<br><b>S</b>截圖聚光開關<br><b>L</b>雷射筆<br><b>R</b>重播本頁動畫<br><b>V</b>隱藏頁 顯示／略過<br><b>N</b>備忘稿　<b>P</b>講者視窗');
     addEventListener('mousemove', (e) => { const l = document.getElementById('laser'); l.style.left = e.clientX + 'px'; l.style.top = e.clientY + 'px'; });
     if (localStorage.getItem('misa-spot') !== 'off') document.body.classList.add('spot-on');
+    try { if (localStorage.getItem('misa-hidden') === 'show') document.body.classList.add('show-hidden'); } catch (x) {}
     if (meta.code) document.body.dataset.deck = meta.code;
   }
 
@@ -334,8 +340,8 @@
     if (e.key === 'Enter' && typed) { show(+typed - 1); typed = ''; return; }
     typed = '';
     const k = e.key.toLowerCase();
-    if (['ArrowRight', ' ', 'PageDown', 'ArrowDown'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
-    else if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+    if (['ArrowRight', ' ', 'PageDown', 'ArrowDown'].includes(e.key)) { e.preventDefault(); step(1); }
+    else if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); step(-1); }
     else if (e.key === 'Home') show(0);
     else if (e.key === 'End') show(slides.length - 1);
     else if (k === 'f') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
@@ -347,16 +353,18 @@
     else if (k === 's') { const on = document.body.classList.toggle('spot-on'); localStorage.setItem('misa-spot', on ? 'on' : 'off'); toast(on ? '截圖聚光：開' : '截圖聚光：關'); }
     else if (k === 'l') { const on = document.body.classList.toggle('laser'); toast(on ? '雷射筆：開' : '雷射筆：關'); }
     else if (k === 'r') show(cur);
+    else if (k === 'v') { const on = document.body.classList.toggle('show-hidden'); try { localStorage.setItem('misa-hidden', on ? 'show' : 'hide'); } catch (x) {} toast(on ? '隱藏頁：顯示' : '隱藏頁：略過'); }
     else if (k === 'h' || e.key === '?') document.getElementById('keyhelp').classList.toggle('on');
   });
   addEventListener('click', (e) => {
     if (e.target.closest('.clock,.ring,a,button,#overview,.flip,[data-flipall],.live [data-click],.wrap')) return;
-    if (e.clientX > innerWidth * 0.75) show(cur + 1);
-    else if (e.clientX < innerWidth * 0.25) show(cur - 1);
+    if (e.clientX > innerWidth * 0.75) step(1);
+    else if (e.clientX < innerWidth * 0.25) step(-1);
   });
   addEventListener('resize', fit);
 
   chrome(); prepare(); growAll(); addEventListener('load', growAll); drawBoxes(); initClocks(); initFlips(); buildRail(); fit();
   const start = parseInt(location.hash.slice(1), 10);
   show(isNaN(start) ? 0 : start - 1);
+  if (skipped(cur) && isNaN(start)) step(1);
 })();

@@ -349,3 +349,7 @@ h3 .svgi,h2 .svgi{margin-right:.2em}
 .cover-qr img{width:230px;height:230px;display:block}
 .cover-qr .t{font:700 24px var(--font);color:#141820}
 .cover-qr .u{font:500 15px var(--num);color:#5a6271;letter-spacing:.02em}
+
+/* 2026-11-29：隱藏頁（翻頁略過，V 切換）在總覽中變淡並標示 */
+#overview .th.hid{opacity:.45}
+#overview .th.hid>span::after{content:" 隱藏";color:#ffb4b4}
