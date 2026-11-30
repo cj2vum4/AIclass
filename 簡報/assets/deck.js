@@ -170,7 +170,8 @@
     runScenes(s);
     document.getElementById('hud').textContent = `${cur + 1} / ${slides.length}`;
     try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
-    paintRail(); paintNotes();
+    paintRail(); paintNotes(); if (document.getElementById('rvbadge')) rmark();
+    const rv = document.getElementById('review'); if (rv && rv.classList.contains('on')) review(true);
   }
 
   /* ---------- 活的概念頁：data-timeline 場景 ---------- */
@@ -326,14 +327,55 @@
   function chrome() {
     const add = (id, html) => { if (!document.getElementById(id)) { const d = document.createElement('div'); d.id = id; if (html) d.innerHTML = html; document.body.appendChild(d); } };
     add('notespanel'); add('laser'); add('toast');
-    add('keyhelp', '<b>← →</b>上一頁／下一頁<br><b>數字 Enter</b>跳到該頁<br><b>O</b>總覽　<b>F</b>全螢幕　<b>B</b>黑畫面<br><b>Z</b>放大紅框（或雙擊截圖）<br><b>S</b>截圖聚光開關<br><b>L</b>雷射筆<br><b>R</b>重播本頁動畫<br><b>V</b>隱藏頁 顯示／略過<br><b>N</b>備忘稿　<b>P</b>講者視窗');
+    add('rvbadge', '');
+    add('keyhelp', '<b>← →</b>上一頁／下一頁<br><b>數字 Enter</b>跳到該頁<br><b>O</b>總覽　<b>F</b>全螢幕　<b>B</b>黑畫面<br><b>Z</b>放大紅框（或雙擊截圖）<br><b>S</b>截圖聚光開關<br><b>L</b>雷射筆<br><b>R</b>重播本頁動畫<br><b>V</b>隱藏頁 顯示／略過<br><b>N</b>備忘稿　<b>P</b>講者視窗<br><b>M</b>寫本頁審稿意見（可匯出）');
     addEventListener('mousemove', (e) => { const l = document.getElementById('laser'); l.style.left = e.clientX + 'px'; l.style.top = e.clientY + 'px'; });
     if (localStorage.getItem('misa-spot') !== 'off') document.body.classList.add('spot-on');
     try { if (localStorage.getItem('misa-hidden') === 'show') document.body.classList.add('show-hidden'); } catch (x) {}
     if (meta.code) document.body.dataset.deck = meta.code;
   }
 
+  // 審稿意見（2026-12-01）：M 開啟本頁意見框，意見存在這台瀏覽器；「匯出全部」複製成一段文字貼給 AI。
+  const RKEY = 'misa-review:' + location.pathname.split('/').pop();
+  const rload = () => { try { return JSON.parse(localStorage.getItem(RKEY) || '{}'); } catch (x) { return {}; } };
+  const rsave = (o) => { try { localStorage.setItem(RKEY, JSON.stringify(o)); } catch (x) {} };
+  const stitle = (i) => { const h = slides[i].querySelector('h1,h2'); return h ? h.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) : '（無標題）'; };
+  const rid = (i) => String(i + 1) + '｜' + stitle(i);
+  function rmark() {
+    const o = rload(), n = Object.keys(o).length, b = document.getElementById('rvbadge');
+    b.textContent = n ? '✎ 意見 ' + n + ' 則' + (o[rid(cur)] ? '（本頁有）' : '') : '';
+    b.classList.toggle('on', n > 0);
+  }
+  function rexport() {
+    const o = rload(), ks = Object.keys(o).sort((a, b) => parseInt(a) - parseInt(b));
+    if (!ks.length) { toast('還沒有意見'); return; }
+    const NL = String.fromCharCode(10);
+    const txt = document.title + ' 審稿意見（' + ks.length + ' 則）' + NL + ks.map((k) => '第 ' + k.replace('｜', ' 頁｜') + NL + o[k].trim()).join(NL + NL);
+    const done = () => toast('已複製 ' + ks.length + ' 則意見，貼給 AI 即可');
+    const fb = () => { const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (x) { toast('請手動複製'); } t.remove(); };
+    try { navigator.clipboard.writeText(txt).then(done, fb); } catch (x) { fb(); }
+  }
+  function review(on) {
+    let r = document.getElementById('review');
+    if (!r) {
+      r = document.createElement('div'); r.id = 'review';
+      r.innerHTML = '<div class="rvh"></div><textarea placeholder="這一頁要改什麼？（自動存在這台瀏覽器）"></textarea>' +
+        '<div class="rvb"><button data-a="close">關閉（Esc）</button><button data-a="export">匯出全部意見</button><button data-a="clear">清除全部</button></div>';
+      document.body.appendChild(r);
+      const ta = r.querySelector('textarea');
+      ta.addEventListener('input', () => { const o = rload(), k = r.dataset.k; if (ta.value.trim()) o[k] = ta.value; else delete o[k]; rsave(o); rmark(); });
+      r.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') review(false); });
+      r.addEventListener('click', (e) => { const a = e.target.dataset.a; if (a === 'close') review(false); else if (a === 'export') rexport();
+        else if (a === 'clear' && confirm('清除這份簡報的全部意見？')) { rsave({}); ta.value = ''; rmark(); } });
+    }
+    if (on === undefined) on = !r.classList.contains('on');
+    r.classList.toggle('on', on);
+    if (!on) r.querySelector('textarea').blur();
+    if (on) { r.dataset.k = rid(cur); r.querySelector('.rvh').textContent = '第 ' + (cur + 1) + ' 頁｜' + stitle(cur); r.querySelector('textarea').value = rload()[r.dataset.k] || ''; r.querySelector('textarea').focus(); }
+  }
+
   addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('#review')) return;
     const ov = document.getElementById('overview').classList.contains('on');
     if (e.key === 'Escape') { if (ov) return overview(false); document.getElementById('keyhelp').classList.remove('on'); slides[cur].querySelectorAll('.wrap.zoomed').forEach(unzoom); return; }
     if (/^[0-9]$/.test(e.key)) { typed += e.key; return; }
@@ -354,10 +396,11 @@
     else if (k === 'l') { const on = document.body.classList.toggle('laser'); toast(on ? '雷射筆：開' : '雷射筆：關'); }
     else if (k === 'r') show(cur);
     else if (k === 'v') { const on = document.body.classList.toggle('show-hidden'); try { localStorage.setItem('misa-hidden', on ? 'show' : 'hide'); } catch (x) {} toast(on ? '隱藏頁：顯示' : '隱藏頁：略過'); }
+    else if (k === 'm') { e.preventDefault(); review(); }
     else if (k === 'h' || e.key === '?') document.getElementById('keyhelp').classList.toggle('on');
   });
   addEventListener('click', (e) => {
-    if (e.target.closest('.clock,.ring,a,button,#overview,.flip,[data-flipall],.live [data-click],.wrap')) return;
+    if (e.target.closest('#review,#rvbadge,.clock,.ring,a,button,#overview,.flip,[data-flipall],.live [data-click],.wrap')) return;
     if (e.clientX > innerWidth * 0.75) step(1);
     else if (e.clientX < innerWidth * 0.25) step(-1);
   });
