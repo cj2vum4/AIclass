@@ -150,7 +150,10 @@
     });
     let a = 0; units.slice(0, Math.max(k, 0)).forEach((u) => { a += u[1]; });
     const u = units[k];
-    where.innerHTML = (u ? `<span class="u">${String(k + 1).padStart(2, '0')}　${u[0]}</span><span>${a}–${a + u[1]} 分</span>` : '') + `<span class="pg">${cur + 1} / ${slides.length}</span>`;
+    const hm = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+    const span = meta.start != null && u ? `${hm(meta.start + a)}–${hm(meta.start + a + u[1])}` : (u ? `${a}–${a + u[1]} 分` : '');
+    const d = new Date(), now = meta.start != null ? `<span class="now">現在 ${hm(d.getHours() * 60 + d.getMinutes())}</span>` : '';
+    where.innerHTML = (u ? `<span class="u">${String(k + 1).padStart(2, '0')}　${u[0]}</span><span>${span}</span>` : '') + now + `<span class="pg">${cur + 1} / ${slides.length}</span>`;
     const s = slides[cur];
     stage.classList.toggle('dark-top', s.matches('.cover,.section,.night,.break,.shot'));
     stage.classList.toggle('no-where', s.matches('.cover,.icego'));
@@ -405,6 +408,7 @@
     else if (e.clientX < innerWidth * 0.25) step(-1);
   });
   addEventListener('resize', fit);
+  if (meta.start != null) setInterval(() => { try { paintRail(); } catch (x) {} }, 30000);
 
   chrome(); prepare(); growAll(); addEventListener('load', growAll); drawBoxes(); initClocks(); initFlips(); buildRail(); fit();
   const start = parseInt(location.hash.slice(1), 10);
