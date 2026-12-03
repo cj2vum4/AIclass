@@ -1,0 +1,133 @@
+/* 第二天專用特效（d2fx.py 產生的動態頁＋d2fx.js 的逐步頁導覽）。第一天不載入。 */
+
+/* ---------- 逐步截圖頁：游標導覽＋鏡頭推近 ---------- */
+.stepslide .pic .wrap{transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
+.d2cur{position:absolute;width:46px;height:46px;z-index:6;pointer-events:none;opacity:0;transform:translate(-6px,-4px);
+  transition:left .9s cubic-bezier(.6,0,.3,1),top .9s cubic-bezier(.6,0,.3,1),opacity .3s;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.d2cur.on{opacity:1}
+.d2cur svg{width:100%;height:100%}
+.d2click{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:5px solid #fff;z-index:5;pointer-events:none;
+  box-shadow:0 0 0 4px rgba(227,22,43,.8);animation:d2click .9s ease-out forwards}
+@keyframes d2click{0%{transform:scale(.3);opacity:1}100%{transform:scale(3.2);opacity:0}}
+.stepslide .tourhint{position:absolute;left:52px;bottom:28px;z-index:7;font:600 18px var(--font);color:rgba(255,255,255,.55);letter-spacing:.06em}
+.stepslide p.src2{font-size:20px;color:var(--soft);margin-top:14px;line-height:1.5}
+
+/* ---------- 即時看板 ---------- */
+.d2livegrid{display:grid;grid-template-columns:600px 400px 1fr;gap:54px;align-items:start;margin-top:6px}
+.d2livegrid ul{font-size:34px;line-height:1.65}
+.d2phone{position:relative;background:#14171d;border-radius:54px;padding:16px;box-shadow:0 30px 70px -20px rgba(0,0,0,.55),inset 0 0 0 2px #2c313b}
+.d2phone .notch{position:absolute;left:50%;top:16px;width:120px;height:24px;margin-left:-60px;background:#14171d;border-radius:0 0 16px 16px;z-index:3}
+.d2phone.big{width:400px;height:824px}
+.d2phone.big iframe{border:0;border-radius:10px 10px 42px 42px;background:#f3f5f8;transform:scale(.9);transform-origin:0 0;position:absolute;left:16px;top:44px;width:408px;height:854px}
+.d2phone .d2off{position:absolute;left:40px;right:40px;top:46%;text-align:center;font-size:22px;color:#8a919b;z-index:0}
+.d2phone.big iframe{z-index:1}
+.d2livecap{font-size:26px;line-height:1.6;color:var(--ink-2);margin-top:30px}
+.d2livecap b{color:#e3162b;animation:d2blink 1.6s infinite}
+.d2livecap span{font-size:20px;color:var(--soft);word-break:break-all}
+@keyframes d2blink{50%{opacity:.25}}
+
+/* ---------- 迷你手機（動畫頁） ---------- */
+.mph{width:120px;height:200px;border-radius:22px;background:#0d0f14;padding:7px;box-shadow:0 0 0 2px rgba(255,255,255,.16),0 16px 30px -12px rgba(0,0,0,.7)}
+.mph .scr{position:relative;width:100%;height:100%;border-radius:16px;background:#f4f6f9;overflow:hidden;color:#1d2733;font-size:15px;line-height:1.3}
+.mph .form{padding:12px 10px;font-size:14px;color:#55606e}.mph .form b{color:#1d2733;font-size:15px}
+.mph .inp{margin:8px 0;border:2px solid #f0b400;border-radius:8px;padding:4px 6px;font:700 18px var(--num);color:#1d2733;background:#fff}
+.mph .btn{background:#1f3a5f;color:#fff;border-radius:8px;text-align:center;padding:5px;font-weight:700}
+.mc{margin:12px 8px;background:#fff;border-radius:10px;padding:8px;border:2px solid #cfe9d5;transition:all .4s}
+.mc .t{font-size:12px;color:#55606e;display:flex;justify-content:space-between;align-items:center}
+.mc .v{font:800 34px var(--num);color:#1d2733;margin-top:4px}.mc .w{font-size:11px;color:#8a919b}
+.lamp{display:inline-block;width:14px;height:14px;border-radius:50%;background:#2fb35a;box-shadow:0 0 8px #2fb35a}
+.lamp.y{background:#f0b400;box-shadow:0 0 8px #f0b400}.lamp.r{background:#e3162b;box-shadow:0 0 10px #e3162b}
+.mph .newc{position:absolute;inset:0;opacity:0;transition:opacity .4s;background:#f4f6f9}
+.mph .newc.on{opacity:1}.mph .newc .mc{border-color:#f3a6ad;background:#ffe9eb;animation:none}
+.mph .newc.on .mc{animation:d2redflash 1s ease-out}
+@keyframes d2redflash{0%{box-shadow:0 0 0 0 rgba(227,22,43,.8)}100%{box-shadow:0 0 0 22px rgba(227,22,43,0)}}
+
+/* 三個階段 */
+.d2stage .lane .ln{font:800 36px var(--font);color:#fff}
+.d2stage .lane .lt{font-size:24px;color:var(--mist);margin-top:4px}
+.d2stage .res{display:inline-block;margin-top:16px;font:700 24px var(--font);padding:6px 16px;border-radius:999px;opacity:0;transform:translateY(10px);transition:all .45s}
+.d2stage .res.on{opacity:1;transform:none}
+.d2stage .res.bad{background:rgba(227,22,43,.18);color:#ff7c88;border:1px solid rgba(227,22,43,.6)}
+.d2stage .res.mid{background:rgba(240,180,0,.16);color:#ffd257;border:1px solid rgba(240,180,0,.55)}
+.d2stage .res.good{background:rgba(47,179,90,.18);color:#7be39a;border:1px solid rgba(47,179,90,.6)}
+.laptop{background:#2a2f3a;border-radius:14px;padding:10px;box-shadow:0 0 0 2px rgba(255,255,255,.12)}
+.laptop .lscr{background:#f4f6f9;border-radius:8px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.laptop .qr{width:86px;height:86px;background:conic-gradient(#1d2733 25%,#fff 0 50%,#1d2733 0 75%,#fff 0) 0 0/14px 14px;border:6px solid #fff;box-shadow:0 0 0 2px #1d2733}
+.laptop .url{font:600 13px var(--num);color:#c0392b}
+.mph.scan .cam{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#3a4150,#141821)}
+.mph.scan .laser{position:absolute;left:10%;right:10%;top:20%;height:3px;background:#ff3b4e;box-shadow:0 0 12px #ff3b4e;opacity:0}
+.mph.scan .laser.on{animation:d2laser 1s ease-in-out 1 both}
+@keyframes d2laser{0%{top:20%;opacity:1}50%{top:75%;opacity:1}100%{top:45%;opacity:0}}
+.mph .err{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:700 16px var(--font);color:#1d2733;opacity:0}
+.mph .err b{font-size:34px;color:#e3162b}.mph .err small{font:500 10px var(--num);color:#8a919b}
+.mph .err.on{opacity:1;animation:d2shake .5s}
+@keyframes d2shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.mph .saved{position:absolute;left:6px;right:6px;bottom:8px;text-align:center;background:#1f3a5f;color:#fff;border-radius:8px;font-size:12px;padding:4px 0;opacity:0;transform:translateY(8px);transition:all .4s}
+.mph .saved.on{opacity:1;transform:none}
+.d2stage .wall{display:grid;place-items:center;font:900 64px var(--font);color:#ff5a6a;opacity:0;transform:scale(.4);transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+.d2stage .wall.on{opacity:1;transform:none}
+.d2stage .d2who{white-space:nowrap;font-size:18px;color:var(--mist);text-align:center}
+.d2stage .db{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:22px;text-align:center}
+.d2stage .db small{font-size:15px;color:var(--mist)}
+.d2stage .db .cyl{width:110px;height:100px;border-radius:50%/18%;background:linear-gradient(180deg,#3ecf8e,#1d8f5d);box-shadow:inset 0 14px 0 -2px rgba(255,255,255,.35);transition:box-shadow .3s}
+.d2stage .db.on .cyl{animation:d2dbping 1.2s ease-out}
+@keyframes d2dbping{0%{box-shadow:inset 0 14px 0 -2px rgba(255,255,255,.35),0 0 0 0 rgba(62,207,142,.8)}100%{box-shadow:inset 0 14px 0 -2px rgba(255,255,255,.35),0 0 0 36px rgba(62,207,142,0)}}
+.d2legend{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 18px;width:170px}
+.d2legend b{color:#fff;font-size:22px}.d2legend p{font-size:18px;margin:10px 0 0;line-height:1.45}.d2legend span{color:#ffd257;font-weight:700}
+
+/* 任務四：自動換新版 */
+.d2upd .bub{margin:22px 18px;background:#fff;color:#1d2733;border-radius:18px 18px 4px 18px;padding:16px 18px;font-size:26px;line-height:1.45;opacity:0;transition:opacity .3s}
+.d2upd .bub.on{opacity:1}
+.d2upd .bub .type{display:inline-block;clip-path:inset(0 100% 0 0)}
+.d2upd .bub.on .type{animation:d2type 1s steps(18) forwards}
+@keyframes d2type{to{clip-path:inset(0 0 0 0)}}
+.d2upd pre{margin:0;padding:18px 20px;font:500 22px/1.7 var(--num);color:#c9d4ea;white-space:pre-wrap}
+.ver s{text-decoration:none}.ver s.on{display:none}.ver b{display:none;color:#ffd257}.ver b.on{display:inline;animation:d2pop .5s}
+.d2phone .ver b{color:#e3162b}
+@keyframes d2pop{0%{transform:scale(2);display:inline-block}100%{transform:scale(1)}}
+.d2upd .add{display:inline-block;color:#7be39a;opacity:0;transform:translateX(-12px);transition:all .4s}
+.d2upd .add.on{opacity:1;transform:none}
+.d2upd .ghrow{padding:22px 20px;font-size:26px;color:#e9edf6}
+.cbtn{display:inline-block;background:#238636;color:#fff;font-weight:700;border-radius:8px;padding:4px 14px}
+.cbtn.ping.on{animation:ping 1.2s ease-out}
+.d2phone.mid{width:330px;height:590px;border-radius:46px;padding:14px}
+.d2phone.mid .pscr{position:relative;width:100%;height:100%;background:#f3f5f8;border-radius:34px;overflow:hidden;color:#1d2733}
+.d2phone .phead{background:#1f3a5f;color:#fff;font:800 22px var(--font);padding:40px 18px 14px}
+.d2phone .phead small{display:block;font-size:15px;font-weight:500;opacity:.85;margin-top:2px}
+.pcards{position:relative;height:420px;margin:12px}
+.pc{position:absolute;left:0;right:0;height:112px;background:#fff;border-radius:14px;border:2px solid #d9dde2;padding:12px 14px;transition:transform .7s cubic-bezier(.6,0,.3,1),background .5s,border-color .5s}
+.pc b{display:block;font-size:16px;color:#55606e}.pc span{font:800 42px var(--num)}.pc .lamp{position:absolute;right:14px;top:14px;width:20px;height:20px}
+.pc.g{top:0}.pc.y{top:124px}.pc.r{top:248px}
+.pc.mvd.on{transform:translateY(124px)}
+.pc.mvu.on{transform:translateY(-248px);background:#ffe9eb;border-color:#f3a6ad}
+.ptoast{position:absolute;left:14px;right:14px;bottom:24px;background:#1d2733;color:#fff;border-radius:12px;padding:12px;font-size:17px;text-align:center;opacity:0;transform:translateY(12px);transition:all .35s}
+.ptoast.on{opacity:1;transform:none}
+.d2phone .cd{position:absolute;left:0;right:0;top:44%;text-align:center;pointer-events:none}
+.d2phone .cd i{position:absolute;left:0;right:0;font:900 110px var(--num);font-style:normal;color:rgba(31,58,95,.85);opacity:0;transform:scale(1.6)}
+.d2phone .cd i.on{opacity:1;transform:scale(1);transition:all .3s}
+.d2phone .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.d2phone .flash.on{animation:d2flash .45s}
+@keyframes d2flash{0%{opacity:0}40%{opacity:.95}100%{opacity:0}}
+.d2upd .poll{font-size:20px;color:var(--mist);text-align:center}
+.d2upd .poll .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#3ecf8e;margin-right:10px;animation:d2blink 1.2s infinite}
+
+/* 任務二：貼圖切圖 */
+.d2stk .sheet{border-radius:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.7);opacity:0;transition:opacity .5s}
+.d2stk .sheet.on{opacity:1}
+.d2stk svg.cut line{stroke:#fff;stroke-width:4;stroke-dasharray:12 8;opacity:0}
+.d2stk svg.cut.on line{opacity:1;animation:d2dash 1s linear infinite}
+@keyframes d2dash{to{stroke-dashoffset:-40}}
+.d2stk .tile{width:190px;height:240px;border-radius:14px;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:none}
+.d2stk .tile.on{transition:transform .9s cubic-bezier(.6,0,.3,1) calc(var(--i) * 110ms),opacity .3s calc(var(--i) * 110ms),background .6s calc(var(--i) * 110ms + .7s)}
+.d2stk .tile img{max-width:160px;max-height:190px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.d2stk .tile span{font:600 15px var(--num);color:#555;opacity:0;transition:opacity .3s calc(var(--i) * 110ms + 1s)}
+.d2stk .tile.on{opacity:1;transform:translate(var(--dx),var(--dy));background:repeating-conic-gradient(#e9ecf1 0 25%,#fff 0 50%) 0 0/22px 22px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.d2stk .tile.on span{opacity:1}
+.d2stk .mainbadge{background:#06c755;color:#fff;font:700 18px var(--font);border-radius:999px;padding:3px 14px;z-index:4;opacity:0;transform:scale(.6);transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+.d2stk .mainbadge.on{opacity:1;transform:none}
+.d2stk .d2spec{display:flex;gap:16px;flex-wrap:wrap}
+.d2stk .d2spec span{font:700 24px var(--font);color:#7be39a;background:rgba(47,179,90,.14);border:1px solid rgba(47,179,90,.5);border-radius:999px;padding:6px 18px;opacity:0;transform:translateY(10px);transition:all .4s}
+.d2stk .d2spec span.on{opacity:1;transform:none}
+.d2stk .zip{white-space:nowrap;font:800 28px var(--font);color:#fff;background:linear-gradient(180deg,#f0b400,#c98f00);border-radius:16px;padding:12px 20px;opacity:0;transform:translateY(20px) rotate(-3deg);transition:all .5s cubic-bezier(.3,1.5,.5,1)}
+.d2stk .zip small{display:block;font-size:15px;font-weight:600;opacity:.9}
+.d2stk .zip.on{opacity:1;transform:none}

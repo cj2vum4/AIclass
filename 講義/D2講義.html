@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>企業 AI 應用實戰工作坊｜第二天講義</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* 版面：單欄講義，左側任務號碼、右側內容；prompt 用深色程式碼區塊＋複製鍵 */
+:root{
+  --paper:#fbfaf8; --ink:#1d2127; --muted:#5d6570; --rule:#e2e0dc; --accent:#c8161f; --accent-ink:#ffffff;
+  --code-bg:#15181d; --code-fg:#eef0f3; --mark:#ffd84d; --mark-ink:#15181d; --tip:#f3efe9; --ok:#1b7a45;
+  --display:"Noto Serif TC","Noto Sans TC",serif; --body:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono",Consolas,"Noto Sans TC",monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#14171b; --ink:#e9ebee; --muted:#a2a9b3; --rule:#2b3036; --accent:#ff5a5f; --accent-ink:#14171b;
+  --code-bg:#0b0d10; --code-fg:#eef0f3; --mark:#ffd84d; --mark-ink:#15181d; --tip:#1d2126; --ok:#4cc783; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#14171b; --ink:#e9ebee; --muted:#a2a9b3; --rule:#2b3036; --accent:#ff5a5f; --accent-ink:#14171b;
+  --code-bg:#0b0d10; --code-fg:#eef0f3; --mark:#ffd84d; --mark-ink:#15181d; --tip:#1d2126; --ok:#4cc783; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.75 var(--body)}
+.wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:0 72px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--paper);border-bottom:1px solid var(--rule)}
+header .wrap{padding-block:12px}
+h1{font:700 1.45rem/1.3 var(--display);margin:0;text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px;font-size:.92rem}
+nav a{color:var(--accent);text-decoration:none;font-weight:700}
+.task,.sess{scroll-margin-top:120px}
+nav a:focus-visible,.copy:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.intro{margin-top:20px;padding:12px 16px;background:var(--tip);border-radius:8px;color:var(--ink)}
+.sess{font:700 1.2rem/1.4 var(--display);margin:44px 0 0;padding-bottom:6px;border-bottom:3px solid var(--accent);color:var(--ink)}
+.task{display:grid;grid-template-columns:4.2em 1fr;gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.no{font:700 1rem/1.4 var(--display);color:var(--accent);letter-spacing:.06em;padding-top:4px}
+.body{min-width:0}
+.task h3{font-size:1.18rem;margin:0 0 2px;text-wrap:balance}
+.goal{color:var(--muted);margin:0 0 6px}
+ol{margin:6px 0 10px;padding-left:1.3em}
+.pbox{position:relative;margin:10px 0}
+pre{margin:0;background:var(--code-bg);color:var(--code-fg);border-radius:10px;padding:46px 16px 16px;white-space:pre-wrap;word-break:break-word;
+  font:15px/1.75 var(--mono);overflow-x:auto}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 3px}
+.copy{position:absolute;right:10px;top:10px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:7px;padding:5px 14px;
+  font:700 .9rem var(--body);cursor:pointer}
+.copy.done{background:var(--ok)}
+.then{font-weight:700;margin:16px 0 4px}
+.tip{background:var(--tip);padding:8px 12px;border-radius:6px;margin-top:10px}
+ol.proc{padding-left:1.5em}
+ol.proc>li{margin:0 0 12px;padding-left:2px}
+ol.proc>li::marker{font-weight:700;color:var(--accent)}
+.see{display:block;color:var(--muted);font-size:.94rem}
+.who{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:.78rem;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.trouble{margin-top:12px;border:1px solid var(--rule);border-radius:8px;padding:8px 14px}
+.trouble summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.trouble dl{margin:8px 0 0}
+.trouble dt{font-weight:700;margin-top:8px}
+.trouble dd{margin:0;color:var(--ink)}
+.mins{display:inline-block;margin-left:10px;font:500 .82rem/1.6 var(--body);color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:0 10px;vertical-align:2px}
+.answer{border-left:4px solid var(--ok);background:var(--tip);padding:8px 12px;border-radius:0 6px 6px 0;margin-top:10px}
+.answer ul{margin:4px 0;padding-left:1.2em}
+.answer small{color:var(--muted)}
+.prep{margin:22px 0 8px;padding:12px 16px;border:2px solid var(--accent);border-radius:10px}
+.prep h3{margin:0 0 6px;font-size:1.05rem;color:var(--accent)}
+.prep ul,.prep ol{margin:0;padding-left:1.3em}
+.prep small{display:block;margin-top:6px;color:var(--muted)}
+.prep.start{border-color:var(--ink)}
+.prep.start h3{color:var(--ink)}
+ul.check{list-style:"☐ ";}
+@media (max-width:520px){.task{grid-template-columns:1fr}.no{padding-top:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ph{color:#1d1d1d;font-weight:700;background:#fff3a8;border-bottom:2px solid #e0b400;border-radius:4px;padding:1px 4px;outline:none;white-space:pre-wrap;cursor:text}
+.ph:focus{background:#ffe766;box-shadow:0 0 0 2px #e0b400}
+.ph:empty::before{content:attr(data-hint);color:#a08a20}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:6px}
+.tools button{position:static}
+.pbox textarea{width:100%;min-height:340px;font:inherit;font-size:.92rem;line-height:1.6;border:2px solid var(--accent);border-radius:8px;padding:10px;box-sizing:border-box}
+.hint{font-size:.9rem;color:#555;margin:4px 0 0}
+.dl{display:inline-block;margin-top:6px;font-weight:700;color:var(--accent)}
+.where{font-size:.95rem;background:#eef3ff;border-radius:8px;padding:8px 12px;margin:8px 0}
+.tool{display:inline-block;background:#06c755;color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;text-decoration:none;margin:6px 0}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ex button{position:static;background:#fff;color:#333;border:1px solid #ccc;font-weight:400}
+</style>
+</head><body><div style="font:15px/1.6 system-ui,sans-serif;padding:10px max(16px,env(safe-area-inset-left));border-bottom:1px solid rgba(127,127,127,.25)"><a href="../" style="color:inherit">← 課程首頁</a>　·　<a href="第二天九宮格學習單.pdf" style="color:inherit">第二天九宮格學習單（PDF）</a></div>
+<header><div class="wrap"><h1>MISA × 程曦資訊｜企業 AI 應用實戰工作坊｜第二天 prompt</h1><nav><a href="#A1">任務一</a><a href="#A2">任務二</a><a href="#A3">任務三</a><a href="#A4">任務四</a><a href="#A5">任務五</a></nav></div></header>
+<main class="wrap">
+<div class="intro">① 先在網頁上填好<mark>黃色欄位</mark>（已預填青禾範例，可以不改；同名欄位填一次全部同步）　② 按「複製 prompt」　③ 貼上送出：任務一、三、四貼到 Claude 或 Codex；任務二貼到 ChatGPT；任務五貼到 Google Flow。<br>
+想改其他字：按「編輯全文」，改完再按「複製 prompt」；「還原」回到原始內容。</div>
+<section class="task" id="A1"><div class="no">任務一</div><div class="body"><h3>看板：電腦 → 上網 → 資料庫</h3><p class="goal">貼一段 prompt，AI 分三個階段做你的經營看板：先只在電腦裡、再放上網、最後接上雲端資料庫。每個階段用手機試一次，親眼看到差別。</p><p class="where"><b>本人操作：</b>只做 4 件事：AI 要權限時按允許、登入 GitHub、在 GitHub 貼上一次 index.html、用手機掃 QR（加到主畫面、請同學回報）。</p><p class="then">講義上先填好黃色欄位（3 個數字照討論 1 寫的；不改就用青禾範例），再複製。整個任務一只要貼這一段：</p><div class="pbox" data-id="A1a"><div class="tools"><button class="copy" data-for="A1a">複製 prompt</button><button class="edit" data-for="A1a">編輯全文</button><button class="reset" data-for="A1a">還原</button></div><pre id="A1a">請幫我做一個手機用的「經營看板」App，分三個階段做，讓我親眼看到「只在電腦裡」「放上網」「接上資料庫」的差別。先把這段指示原文存成「執行指示.md」再開始；每完成一步，更新「執行紀錄.md」，並用一句話告訴我現在在做什麼。網頁一律用這個 App 的內建瀏覽器操作。
+
+我的看板：
+- 公司：<span class="ph" contenteditable="true" spellcheck="false" data-key="公司名稱" data-hint="公司名稱">青禾食品</span>
+- 英文名稱（GitHub repo 用這個）：<span class="ph" contenteditable="true" spellcheck="false" data-key="英文名稱" data-hint="英文名稱">qinghe-board</span>
+- 每天早上最想先看到的 3 個數字（名稱、單位、目標、什麼情況算紅燈）：
+  1. <span class="ph" contenteditable="true" spellcheck="false" data-key="數字一" data-hint="數字一">今日出貨達成率（%），目標 100，低於 90 紅燈</span>
+  2. <span class="ph" contenteditable="true" spellcheck="false" data-key="數字二" data-hint="數字二">準時出貨率（%），目標 95，低於 90 紅燈</span>
+  3. <span class="ph" contenteditable="true" spellcheck="false" data-key="數字三" data-hint="數字三">產品良率（%），目標 98，低於 96 紅燈</span>
+
+看板長這樣：
+- 最上面：「公司名稱＋經營看板」、更新時間與「第幾版」，右上角「QR」按鈕；下面一條「模式列」，說明看板現在在哪裡（三種模式見下方）。
+- 首頁：一行總結「今天有幾個紅燈」；每個數字一張大卡片：今天的數值、紅黃綠燈（超過紅燈線是紅燈、達到目標是綠燈、介於中間是黃燈）、誰幾點回報的、目標與紅燈線、比昨天、最近 14 天小折線圖（畫出目標線和紅燈線）。每 10 秒重新讀取資料。
+- 「回報數字」頁（網址加 ?view=input）：選數字、輸入今天的數值、填名字，送出；送出鍵下方一句話說明數字會存在哪裡。
+- 底部分頁列：看板／回報數字。
+- 「QR」按鈕：可以切換「看板本身」「回報數字」兩個 QR Code，下面顯示網址和一句提示（依模式不同）。
+- 手機直式優先，字大、燈號清楚。
+
+三種模式（模式列和 QR 提示照這樣寫）：
+- 💻 本機檔案（網址是 file:// 或 data: 開頭；data: 是 AI App 內建瀏覽器的預覽快照）：「只在這台電腦。別人、你的手機都打不開。」／QR 提示：「這是你電腦裡的檔案位置，手機掃了打不開。要放上網才行。」
+- 🌐 已放上網（網站上沒有 config.json）：「大家都打得開；但回報的數字只存在『那一支手機』，別人看不到。」／QR 提示：「大家都打得開；但現在回報的數字只存在對方的手機，你的看板看不到。」
+- 🔄 已接雲端資料庫（網站上有 config.json）：「大家的回報都存進同一個資料庫，10 秒內同步。」／QR 提示：「回報會存進雲端資料庫，你的看板 10 秒內更新。」
+
+技術做法（請照做）：
+- 檔案：index.html（全部寫在一個檔，不用框架、不用建置工具）、manifest.json（start_url 用 &quot;./&quot;、display 用 standalone）、icon.svg（公司名稱第一個字，深藍底白字）；階段三才多一個 config.json。
+- index.html 最上面放設定區：公司名稱；看板代號 board（英文名稱＋「-」＋4 碼隨機小寫英數字，例如 qinghe-board-k7m2；全班共用一個資料庫，靠它分開每個人的資料）；3 個數字（id 用 m1、m2、m3，還有名稱、單位、目標、紅燈線、越高越好或越低越好）；APP_VERSION（從 &quot;1&quot; 開始）。
+- 範例數字寫在網頁裡，每台裝置看到的都一樣：最近 14 天、每個數字每天一個值，用日期算出來。越高越好：目標 −（目標 − 紅燈線）×（0.35 ＋ 0.45 × sin（從 1970 年起算的天數 × 1.7 ＋ 數字序號 × 2.1）），四捨五入到小數 1 位；越低越好就把減號換成加號。某一天有人回報，就用那天最後一筆回報取代範例；今天還沒人回報時，卡片寫「今天還沒有人回報（顯示範例數字）」。
+- 資料存在哪裡：
+  · 沒有 config.json（本機檔案，或網站上還沒放）：回報存在這台裝置的 localStorage（key 用 &quot;board:&quot; ＋ 看板代號）；送出後提示「已存在這支手機（還沒接雲端）」。
+  · 有 config.json：用 fetch 直接呼叫 Supabase REST API（Project URL ＋ /rest/v1/），header 放 apikey: Publishable key 和 Content-Type: application/json（不要放 Authorization）。
+    讀：GET readings?select=metric,value,reporter,day,created_at&amp;board=eq.看板代號&amp;day=gte.13天前的日期&amp;order=created_at
+    寫：POST readings，body 是 {board, metric, value, reporter, day}（day 用手機當地日期 YYYY-MM-DD），header 加 Prefer: return=minimal。
+  · config.json 用 fetch(&quot;config.json?t=&quot; ＋ 時間, {cache: &quot;no-store&quot;}) 讀；網址是 file:// 或 data: 時不讀，直接用本機模式。
+  · localStorage 不能用時（例如內建瀏覽器的快照），改存在記憶體，畫面不要出錯；網址不是 http、https、file 開頭時，QR 改成提示「請用電腦的瀏覽器打開 index.html 再按 QR」。
+- 自動換新版：不是本機模式時，每 30 秒抓一次自己的 index.html（加 ?vcheck=時間、cache: &quot;no-store&quot;）比對 APP_VERSION，也抓一次 config.json 比對內容（抓不到算空的）；任一個跟開啟時不同，就跳出「有新版，3 秒後自動更新」，再換到「網址?v=新代號」。
+- QR Code 用 jsDelivr 上的 qrcode-generator@1.4.4。iOS 主畫面圖示：用 canvas 畫公司名稱第一個字，當 apple-touch-icon。
+
+課堂資料庫（講師已經建好；你不用登入 Supabase，也不要打開 Supabase 網站）：
+- Project URL：https://hrtshhbaduxjhofdlkxi.supabase.co
+- Publishable key：sb_publishable_kGQcyWeualXxdIIhUc44yA_Ek66aSA1（本來就設計成可以公開，只能讀和新增）
+- 資料表 readings：board、metric（m1/m2/m3）、value、reporter、day、created_at。只能讀和新增，不能改、不能刪。
+- 這兩行只在階段三寫進 config.json；階段一、二的檔案裡都不要出現。
+
+請依序做三個階段；每個階段做完就停下來，等我回覆「繼續」：
+
+階段一｜只在電腦裡
+1. 在目前的資料夾寫好 index.html、manifest.json、icon.svg。
+2. 先用內建瀏覽器打開 index.html 檢查畫面：模式列是「💻 本機檔案」、3 張卡片都有數字和燈號、沒有錯誤訊息（內建瀏覽器只會顯示預覽快照，網址不是真的）。
+3. 用指令以電腦的預設瀏覽器打開 index.html（Windows：start &quot;&quot; &quot;index.html 的完整路徑&quot;；Mac：open index.html），讓我看到真正的 file:// 網址。
+4. 然後說：「⏸ 請你本人操作：電腦上已經用瀏覽器打開你的看板。① 確認最上面寫『💻 本機檔案』；② 按右上角『QR』，用手機掃，看看打不打得開。看完回覆『繼續』。」
+
+階段二｜放上網，但還沒有資料庫
+5. 前往 https://github.com/new（要登入就請我登入）：Repository name 用英文名稱（已經用過就在後面加 -2、-3）、Visibility 選 Public、把「Add README」打開（舊版畫面是勾選 Add a README file）→ Create repository。
+6. 前往 https://github.com/帳號/repo/new/main?filename=index.html，把 index.html 放進剪貼簿，請我本人貼上；我回覆「好了」後，你按右上「Commit changes...」，再按對話框裡的「Commit changes」（我已經自己按過就直接往下）。
+7. manifest.json、icon.svg 檔案小：用 https://github.com/帳號/repo/new/main?filename=檔名&amp;value=網址編碼後的內容 打開，確認內容已經帶入，再按「Commit changes...」→「Commit changes」。內容沒有帶入，就和 index.html 一樣請我貼上。
+8. Settings → Pages → Branch 選 main、/ (root) → Save；約 1 分鐘後打開 https://帳號.github.io/repo/，確認模式列是「🌐 已放上網」（還打不開就每 30 秒再試，最多 3 分鐘）。
+9. 按「QR」→「看板本身」，然後說：「⏸ 請你本人操作：① 用手機掃 QR 打開看板，加到主畫面（iPhone：Safari 的分享 →『加入主畫面』；Android：Chrome 右上 ⋮ →『加到主畫面』）；② 請同組同學掃『回報數字』的 QR，回報一個紅燈的數字；③ 看看你手機上的看板有沒有變。看完回覆『繼續』。」
+
+階段三｜接上雲端資料庫
+10. 在資料夾寫好 config.json，內容只有兩項：{&quot;supabaseUrl&quot;: &quot;https://hrtshhbaduxjhofdlkxi.supabase.co&quot;, &quot;supabaseKey&quot;: &quot;sb_publishable_kGQcyWeualXxdIIhUc44yA_Ek66aSA1&quot;}。
+11. 用 https://github.com/帳號/repo/new/main?filename=config.json&amp;value=網址編碼後的內容 打開，確認內容已經帶入，按「Commit changes...」→「Commit changes」。index.html 不用改、也不用再貼。
+12. 約 1～2 分鐘後，在內建瀏覽器重新打開看板網址，確認模式列變成「🔄 已接雲端資料庫」，而且沒有「讀取失敗」。
+13. 告訴我：「手機上的看板開著不要動，約 1～2 分鐘會自己換成新版。換好後請同學再回報一次，看看你的看板 10 秒內有沒有跟著變。」
+
+做法要求：
+- 程式先寫在資料夾；要貼進 GitHub 編輯器的內容，用指令放進剪貼簿（中文不能變亂碼），請我本人貼上；你不要在網頁編輯器裡打字或按 Ctrl+V。
+- 課堂資料庫的 Publishable key 只寫進 config.json；不要找、不要用任何 Secret key 或 service_role key。不要登入或操作 Supabase 網站。
+- 不做登入功能；資料一律用虛構的數字。
+- 網頁上的連結如果會開新分頁，改用網址直接前往同一個分頁。內建瀏覽器很窄時，請我把瀏覽器窗格拉寬。
+- 遇到下列步驟一律停下來，用「⏸ 請你本人操作：」開頭告訴我要做什麼，等我回覆「好了」或「繼續」才往下做：
+  ① 登入任何網站、輸入密碼或驗證碼；
+  ② 在 GitHub 編輯器貼上程式（點編輯區 → Ctrl+A → Ctrl+V，Mac 用 Cmd）；
+  ③ 用手機掃 QR Code、加到主畫面、請同學回報。
+- 不要刪除任何既有的 repo、檔案或資料。
+- 同一個問題試 2 次還不行，就停下來說明狀況和建議，不要一直重試。
+
+全部完成後，用表格回報：看板網址、回報數字網址、看板代號、3 個數字與紅燈條件、目前版本號；再用三句話說明三個階段的差別（在電腦裡、在網路上、接上資料庫）。請用繁體中文（台灣用語）。</pre></div></div></section><section class="task" id="A2"><div class="no">任務二</div><div class="body"><h3>自己的 LINE 貼圖</h3><p class="goal">上傳自己的照片，ChatGPT 畫出 8 格 Q 版貼圖；貼圖小幫手切成 LINE 規格；本人送審。午餐前送出。</p><p class="where"><b>本人操作：</b>全部本人做：上傳照片、選貼圖、登入 LINE Creators Market、填寫貼圖資訊、上傳 ZIP、按「申請審核」。</p><a class="tool" href="貼圖小幫手.html" target="_blank">打開貼圖小幫手（切圖、去背、打包 ZIP）</a><p class="then">在 ChatGPT（網頁或 App）先上傳一張照片，再貼上這段（8 句話可以改）：</p><div class="pbox" data-id="A2a"><div class="tools"><button class="copy" data-for="A2a">複製 prompt</button><button class="edit" data-for="A2a">編輯全文</button><button class="reset" data-for="A2a">還原</button></div><pre id="A2a">請用我上傳的照片，把照片裡的人畫成可愛的 Q 版卡通人物，做成一組 LINE 貼圖：
+- 一張橫式圖片，4 欄 × 2 列，共 8 格；每格一個不同的姿勢和表情，格子之間留足夠空白，角色和文字不要超出自己的格子。
+- 每格角色外圍加一圈白色粗描邊。
+- 背景整張都是純綠色（#00FF00），不要漸層、陰影、格線或邊框。
+- 每格配一句繁體中文短句，字大、清楚，放在角色下方；8 句依序是：<span class="ph" contenteditable="true" spellcheck="false" data-key="8 句話" data-hint="8 句話">收到、謝謝、辛苦了、讚、OK、加油、晚點回家、哈哈</span>
+- 保留照片人物的特徵（髮型、眼鏡、臉型、常穿的衣服），表情要豐富，適合日常聊天。</pre></div></div></section><section class="task" id="A3"><div class="no">任務三</div><div class="body"><h3>主管回報，董事長裁示</h3><p class="goal">看板加一個「回報」頁：同組同學扮演你的主管，掃 QR 回報一件要你決定的事；你在手機看板上裁示，他重新整理就看到。</p><p class="where"><b>本人操作：</b>在 GitHub 貼上新網頁；用手機裁示。扮演主管的同學用自己手機掃 QR 回報。資料表講師已經建好，不用貼 SQL。</p><div class="pbox" data-id="A3a"><div class="tools"><button class="copy" data-for="A3a">複製 prompt</button><button class="edit" data-for="A3a">編輯全文</button><button class="reset" data-for="A3a">還原</button></div><pre id="A3a">接著在同一個看板加上「主管回報、董事長裁示」。先把這段指示附加到「執行指示.md」再開始。
+
+情境：主管遇到要我決定的事（例如「大客戶要求降價 5%，要不要接？」），用手機回報給我；我在看板上裁示，主管重新整理就看得到。
+
+課堂資料庫已經有 issues 資料表（講師建好，不用寫 SQL、不用登入 Supabase）：
+- 欄位：id、board、reporter（回報人）、title（主旨）、what（發生什麼事）、impact（影響多大）、ask（要董事長決定什麼）、due（什麼時候要答案）、status（待裁示／已裁示）、decision（同意／不同意／再談）、decision_note（裁示補充）、decided_at、created_at。
+- 可以讀、可以新增（新增時 status 一定是「待裁示」）；只能修改 status、decision、decision_note、decided_at 這 4 欄；不能刪除。
+
+要加的功能：
+1. 「主管回報」頁（?view=report）：填 回報人、一句話主旨、發生什麼事、影響多大、要董事長決定什麼、什麼時候要答案，送出（POST issues，body 加上 board，header 加 Prefer: return=representation，拿回 id）。下方「我回報過的事」：用 localStorage 記住這支手機送出的 id，列出裁示結果；還沒裁示的寫「等待裁示中⋯」。
+2. 首頁：總結那行加上「，N 件待你裁示」；數字卡片下方列出待裁示的事（GET issues?select=*&amp;board=eq.看板代號&amp;order=created_at.desc&amp;limit=30），每件有「同意／不同意／再談」三個大按鈕，按下後可以補一句話（PATCH issues?id=eq.編號&amp;board=eq.看板代號，只送那 4 欄）；已裁示的移到「最近裁示」。
+3. 沒有 config.json 時，回報和裁示一樣存在 localStorage（跟回報數字的做法相同）。
+4. QR 多一個「主管回報」；底部分頁列加「主管回報」，待裁示件數用紅色小圓點標在「看板」上。
+5. APP_VERSION 加 1。其他功能不要動。
+
+順序：改好 index.html，在內建瀏覽器打開確認 → 前往 https://github.com/帳號/repo/edit/main/index.html，把新的 index.html 放進剪貼簿，請我本人貼上 → 我回覆「好了」後你按 Commit changes → 告訴我手機大約幾點會自動換成新版 → 在內建瀏覽器打開看板網址，按「QR」切到「主管回報」給同組同學掃。
+
+做法要求：
+- 程式先寫在資料夾；要貼進 GitHub 編輯器的內容，用指令放進剪貼簿（中文不能變亂碼），請我本人貼上；你不要在網頁編輯器裡打字或按 Ctrl+V。
+- 課堂資料庫的 Publishable key 只寫進 config.json；不要找、不要用任何 Secret key 或 service_role key。不要登入或操作 Supabase 網站。
+- 不做登入功能；資料一律用虛構的數字。
+- 網頁上的連結如果會開新分頁，改用網址直接前往同一個分頁。內建瀏覽器很窄時，請我把瀏覽器窗格拉寬。
+- 遇到下列步驟一律停下來，用「⏸ 請你本人操作：」開頭告訴我要做什麼，等我回覆「好了」或「繼續」才往下做：
+  ① 登入任何網站、輸入密碼或驗證碼；
+  ② 在 GitHub 編輯器貼上程式（點編輯區 → Ctrl+A → Ctrl+V，Mac 用 Cmd）；
+  ③ 用手機掃 QR Code、加到主畫面、請同學回報。
+- 不要刪除任何既有的 repo、檔案或資料。
+- 同一個問題試 2 次還不行，就停下來說明狀況和建議，不要一直重試。
+
+完成後列出：主管回報網址、目前版本號，以及測試步驟（同學掃 QR 回報 → 我在看板裁示 → 同學重新整理看到裁示）。</pre></div></div></section><section class="task" id="A4"><div class="no">任務四</div><div class="body"><h3>手機開著，邊說邊改</h3><p class="goal">手機立在桌上、看板開著；你跟 AI 說要改什麼，約 1～2 分鐘後手機自己換成新版。</p><p class="where"><b>本人操作：</b>說要改什麼、在 GitHub 貼上新網頁；看手機有沒有照你的意思改。</p><p class="then">點一個例子，填進下面的黃色欄位：</p><div class="ex"><button type="button" class="exb">紅燈的卡片排最上面，整張變成淡紅色</button><button type="button" class="exb">每張卡片加上「本週平均」</button><button type="button" class="exb">數字再大一倍，老花眼也看得清楚</button><button type="button" class="exb">換成我們公司的顏色：深綠色</button><button type="button" class="exb">打開看板先跳出今天的紅燈有哪些</button><button type="button" class="exb">多一個數字「應收帳款逾期金額」，超過 50 萬紅燈</button></div><p class="then">把【你想改什麼】換成你的話（可以參考下面的例子），每改一次貼一次：</p><div class="pbox" data-id="A4a"><div class="tools"><button class="copy" data-for="A4a">複製 prompt</button><button class="edit" data-for="A4a">編輯全文</button><button class="reset" data-for="A4a">還原</button></div><pre id="A4a">我想把看板改成這樣：<span class="ph" contenteditable="true" spellcheck="false" data-key="你想改什麼" data-hint="你想改什麼">紅燈的卡片排最上面，整張變成淡紅色</span>
+
+請只改我說的地方，其他功能不要動；APP_VERSION 加 1。要多一個數字，就加在設定區（id 接著用 m4），不用改資料庫。改好後在內建瀏覽器打開確認，再前往 https://github.com/帳號/repo/edit/main/index.html，用「⏸ 請你本人操作：」請我貼上新的 index.html，等我回覆「好了」再按 Commit changes。
+完成後用三行告訴我：改了什麼、現在是第幾版、手機大約幾點會自動換成新版。</pre></div></div></section><section class="task" id="A5"><div class="no">任務五</div><div class="body"><h3>卡通的自己開口說話</h3><p class="goal">在 Google Flow 用貼圖主圖建立「角色」並選語音，貼上場景 prompt，生成一支 8 秒、會說話的直式短片，傳到 LINE 給家人。</p><p class="where"><b>本人操作：</b>全部本人做：登入 Flow、上傳圖片、選語音、貼 prompt、按生成、下載、傳 LINE。</p><p class="then">四個場景挑一個，只要改那一句台詞（8 秒說得完，約 15 個字以內）：</p><div class="pbox" data-id="A5a"><div class="tools"><button class="copy" data-for="A5a">複製 prompt</button><button class="edit" data-for="A5a">編輯全文</button><button class="reset" data-for="A5a">還原</button></div><pre id="A5a">The character sits at a tidy office desk in the early evening. A warm desk lamp is on, and city lights glow through the window behind. It waves one hand. The character looks into the camera, smiles warmly and says: &quot;<span class="ph" contenteditable="true" spellcheck="false" data-key="辦公室台詞" data-hint="辦公室台詞">今天會晚一點回家，你們先吃飯喔！</span>&quot;
+Medium close-up, slow gentle push-in, soft natural light, warm and heartwarming mood, high detail.
+Speaking Chinese with a Taiwanese accent.</pre></div><p class="then">場景 B｜過年拜年</p><div class="pbox" data-id="A5m0"><div class="tools"><button class="copy" data-for="A5m0">複製 prompt</button><button class="edit" data-for="A5m0">編輯全文</button><button class="reset" data-for="A5m0">還原</button></div><pre id="A5m0">The character stands in a cozy living room decorated for Lunar New Year, with red lanterns, spring couplets and a plate of tangerines. It cups its hands and bows slightly in a traditional New Year greeting. The character looks into the camera, smiles warmly and says: &quot;<span class="ph" contenteditable="true" spellcheck="false" data-key="拜年台詞" data-hint="拜年台詞">新年快樂，祝大家身體健康！</span>&quot;
+Medium close-up, slow gentle push-in, soft natural light, warm and heartwarming mood, high detail.
+Speaking Chinese with a Taiwanese accent.</pre></div><p class="then">場景 C｜生日祝福</p><div class="pbox" data-id="A5m1"><div class="tools"><button class="copy" data-for="A5m1">複製 prompt</button><button class="edit" data-for="A5m1">編輯全文</button><button class="reset" data-for="A5m1">還原</button></div><pre id="A5m1">The character holds a small birthday cake with lit candles in a warm, softly lit dining room with balloons in the background. It raises the cake toward the camera. The character looks into the camera, smiles warmly and says: &quot;<span class="ph" contenteditable="true" spellcheck="false" data-key="生日台詞" data-hint="生日台詞">生日快樂！今天的蛋糕我請客！</span>&quot;
+Medium close-up, slow gentle push-in, soft natural light, warm and heartwarming mood, high detail.
+Speaking Chinese with a Taiwanese accent.</pre></div><p class="then">場景 D｜出差報平安</p><div class="pbox" data-id="A5m2"><div class="tools"><button class="copy" data-for="A5m2">複製 prompt</button><button class="edit" data-for="A5m2">編輯全文</button><button class="reset" data-for="A5m2">還原</button></div><pre id="A5m2">The character stands by a hotel room window at night, with a suitcase beside it and a city skyline outside. It gives a relaxed thumbs-up. The character looks into the camera, smiles warmly and says: &quot;<span class="ph" contenteditable="true" spellcheck="false" data-key="出差台詞" data-hint="出差台詞">我平安到了，後天就回家！</span>&quot;
+Medium close-up, slow gentle push-in, soft natural light, warm and heartwarming mood, high detail.
+Speaking Chinese with a Taiwanese accent.</pre></div></div></section>
+</main>
+<script>
+(function(){
+  var KEY='misad2:ph:';
+  function get(k){try{return localStorage.getItem(KEY+k)}catch(e){return null}}
+  function put(k,v){try{localStorage.setItem(KEY+k,v)}catch(e){}}
+  var phs=[].slice.call(document.querySelectorAll('.ph'));
+  phs.forEach(function(p){
+    p.dataset.orig=p.textContent;
+    var v=get(p.dataset.key); if(v!==null) p.textContent=v;
+    p.addEventListener('input',function(){
+      var t=p.textContent; put(p.dataset.key,t);
+      phs.forEach(function(o){ if(o!==p && o.dataset.key===p.dataset.key) o.textContent=t; });
+    });
+    p.addEventListener('keydown',function(e){ if(e.key==='Enter') e.preventDefault(); });
+    p.addEventListener('paste',function(e){ e.preventDefault(); var t=(e.clipboardData||window.clipboardData).getData('text'); document.execCommand('insertText',false,t.replace(/\n/g,' ')); });
+  });
+  function textOf(pre){
+    var s=''; pre.childNodes.forEach(function(n){
+      if(n.nodeType===3) s+=n.nodeValue;
+      else if(n.classList && n.classList.contains('ph')) { var v=n.textContent.trim(); s+= v ? v : '【'+n.dataset.hint+'】'; }
+      else s+=n.textContent;
+    }); return s;
+  }
+  function boxOf(b){ return b.closest('.pbox'); }
+  function current(box){ var ta=box.querySelector('textarea'); return ta ? ta.value : textOf(box.querySelector('pre')); }
+  function flash(b,t){ var l=b.dataset.label||b.textContent; b.dataset.label=l; b.textContent=t; b.classList.add('done'); setTimeout(function(){b.textContent=l;b.classList.remove('done')},1600); }
+  document.querySelectorAll('.exb').forEach(function(b){ b.addEventListener('click',function(){
+    var t=b.textContent; put('你想改什麼',t);
+    phs.forEach(function(o){ if(o.dataset.key==='你想改什麼') o.textContent=t; });
+  }); });
+  document.querySelectorAll('.copy').forEach(function(b){ b.addEventListener('click',function(){
+    var box=boxOf(b), t=current(box);
+    if(/【[^】]*】/.test(t) && !confirm('還有黃色欄位沒填，仍要複製嗎？')) return;
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy') ? flash(b,'已複製 ✓') : flash(b,'請手動複製'); }catch(e){ flash(b,'請手動複製'); } ta.remove(); }
+    try{ navigator.clipboard.writeText(t).then(function(){flash(b,'已複製 ✓')},fallback); }catch(e){ fallback(); }
+  }); });
+  document.querySelectorAll('.edit').forEach(function(b){ b.addEventListener('click',function(){
+    var box=boxOf(b), pre=box.querySelector('pre'), ta=box.querySelector('textarea');
+    if(ta){ return; }
+    ta=document.createElement('textarea'); ta.value=textOf(pre); pre.style.display='none'; pre.after(ta); ta.focus();
+    b.textContent='編輯中'; b.disabled=true;
+  }); });
+  document.querySelectorAll('.reset').forEach(function(b){ b.addEventListener('click',function(){
+    var box=boxOf(b), pre=box.querySelector('pre'), ta=box.querySelector('textarea'), ed=box.querySelector('.edit');
+    if(ta) ta.remove(); pre.style.display=''; ed.textContent='編輯全文'; ed.disabled=false;
+    pre.querySelectorAll('.ph').forEach(function(p){ p.textContent=p.dataset.orig; put(p.dataset.key,p.dataset.orig);
+      phs.forEach(function(o){ if(o.dataset.key===p.dataset.key) o.textContent=p.dataset.orig; }); });
+  }); });
+})();
+</script>
+</body></html>

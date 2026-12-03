@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINE 貼圖小幫手｜企業 AI 應用實戰工作坊</title>
+<style>
+:root{--ink:#1d2230;--muted:#5a6271;--line:#dfe3ea;--brand:#06c755;--accent:#7c5cff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#f4f6f9}
+header{background:#fff;border-bottom:1px solid var(--line);padding:18px 20px}
+header h1{margin:0;font-size:24px}
+header p{margin:6px 0 0;color:var(--muted);font-size:15px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.step{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.step h2{font-size:19px;margin:0 0 10px}
+.step h2 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;font-size:16px;margin-right:8px}
+.drop{border:3px dashed #b8c2d0;border-radius:14px;padding:28px;text-align:center;font-size:18px;color:var(--muted);cursor:pointer}
+.drop.on{border-color:var(--brand);background:#effcf4}
+.drop b{color:var(--ink)}
+.row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:16px}
+.row label{display:flex;gap:6px;align-items:center}
+select,input[type=range]{font:inherit}
+#src{max-width:100%;max-height:300px;border-radius:8px;border:1px solid var(--line);display:none;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.st{border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center;cursor:pointer;background:#fff}
+.st.main{border-color:var(--brand);box-shadow:0 0 0 3px #bdf0d2}
+.st canvas{width:100%;height:auto;background:repeating-conic-gradient(#e9edf2 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:6px}
+.st .cap{font-size:13px;color:var(--muted);margin-top:4px}
+.extra{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.extra figure{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+.extra canvas{background:repeating-conic-gradient(#e9edf2 0 25%,#fff 0 50%) 0 0/16px 16px;border:1px solid var(--line);border-radius:6px}
+button.go{border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:20px;font-weight:700;padding:14px 26px;cursor:pointer}
+button.go:disabled{background:#b8c2d0;cursor:not-allowed}
+.ok{color:#0a7a3e;font-weight:700}
+.warn{color:#b3261e;font-weight:700}
+.tip{font-size:14px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+table{border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+</style>
+</head>
+<body>
+<header><h1>LINE 貼圖小幫手</h1>
+<p>把 ChatGPT 畫好的 8 格貼圖，切成 LINE 規格（去背、尺寸、主圖、標籤圖），打包成一個 ZIP。<b>圖片只在你的瀏覽器裡處理，不會上傳到任何地方。</b></p></header>
+<main>
+<section class="step"><h2><span class="n">1</span>選擇 ChatGPT 畫好的貼圖（一張圖、8 格）</h2>
+<div class="drop" id="drop"><b>點這裡選圖</b>，或把圖片拖進來<br><span style="font-size:14px">PNG 或 JPG；建議橫式 4 欄 × 2 列、純綠色背景</span></div>
+<input type="file" id="file" accept="image/*" hidden>
+<img id="src" alt="原圖">
+</section>
+
+<section class="step"><h2><span class="n">2</span>檢查切得對不對</h2>
+<div class="row">
+<label>排列 <select id="layout"><option value="auto">自動判斷</option><option value="4x2">橫式：4 欄 × 2 列</option><option value="2x4">直式：2 欄 × 4 列</option><option value="3x3">3 × 3（取前 8 格）</option></select></label>
+<label>去背強度 <input type="range" id="tol" min="10" max="140" value="70"> <span id="tolv">70</span></label>
+<label><input type="checkbox" id="keepbg"> 不去背（圖本來就是透明背景）</label>
+</div>
+<p class="tip">格子周圍若還有殘留的底色，把「去背強度」往右拉；角色身上被挖洞，就往左拉。<b>點一下某一張，設成主圖</b>（綠框）。</p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="step"><h2><span class="n">3</span>主圖與聊天室標籤圖（自動產生）</h2>
+<div class="extra"><figure><canvas id="mainC" width="240" height="240"></canvas><figcaption>主圖 240×240</figcaption></figure>
+<figure><canvas id="tabC" width="96" height="74"></canvas><figcaption>標籤圖 96×74</figcaption></figure></div>
+<div id="check"></div>
+</section>
+
+<section class="step"><h2><span class="n">4</span>下載 ZIP，上傳到 LINE Creators Market</h2>
+<button class="go" id="dl" disabled>下載貼圖 ZIP</button>
+<p class="tip">ZIP 裡有 01.png～08.png、main.png、tab.png。到 LINE Creators Market 的「貼圖圖片」頁，選「以 ZIP 檔上傳」，選這個檔案。</p>
+</section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const SPEC = { maxW: 370, maxH: 320, margin: 10 };
+let img = null, stickers = [], mainIdx = 0;
+
+/* ---------- 選檔 ---------- */
+const drop = $("#drop"), file = $("#file");
+drop.onclick = () => file.click();
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("on"); };
+drop.ondragleave = () => drop.classList.remove("on");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("on"); if (e.dataTransfer.files[0]) openFile(e.dataTransfer.files[0]); };
+file.onchange = () => file.files[0] && openFile(file.files[0]);
+function openFile(f) {
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => { img = im; $("#src").src = url; $("#src").style.display = "block"; build(); };
+  im.src = url;
+}
+["layout", "tol", "keepbg"].forEach(id => $("#" + id).oninput = () => { $("#tolv").textContent = $("#tol").value; img && build(); });
+
+/* ---------- 去背：從格子邊緣往內，把接近底色的像素變透明 ---------- */
+function removeBg(cv, tol) {
+  const w = cv.width, h = cv.height, g = cv.getContext("2d"), d = g.getImageData(0, 0, w, h), p = d.data;
+  // 底色＝邊框像素的中位數
+  const rs = [], gs = [], bs = [];
+  for (let x = 0; x < w; x += 2) for (const y of [0, h - 1]) { const i = (y * w + x) * 4; rs.push(p[i]); gs.push(p[i + 1]); bs.push(p[i + 2]); }
+  for (let y = 0; y < h; y += 2) for (const x of [0, w - 1]) { const i = (y * w + x) * 4; rs.push(p[i]); gs.push(p[i + 1]); bs.push(p[i + 2]); }
+  const med = a => a.sort((m, n) => m - n)[a.length >> 1], bg = [med(rs), med(gs), med(bs)];
+  const dist = i => Math.hypot(p[i] - bg[0], p[i + 1] - bg[1], p[i + 2] - bg[2]);
+  const seen = new Uint8Array(w * h), stack = [];
+  const push = (x, y) => { const k = y * w + x; if (!seen[k]) { seen[k] = 1; stack.push(k); } };
+  for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+  for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+  while (stack.length) {
+    const k = stack.pop(), i = k * 4;
+    if (p[i + 3] > 20 && dist(i) > tol) continue;          // 碰到角色，停
+    p[i + 3] = 0;
+    const x = k % w, y = (k / w) | 0;
+    if (x > 0) push(x - 1, y); if (x < w - 1) push(x + 1, y); if (y > 0) push(x, y - 1); if (y < h - 1) push(x, y + 1);
+  }
+  // 綠幕這類很鮮豔的底色：被角色圍住的底色（手臂和身體之間、字的中間）也一起去掉
+  if (Math.max(...bg) - Math.min(...bg) > 120) for (let i = 0; i < p.length; i += 4) if (p[i + 3] && dist(i) < tol * 0.8) p[i + 3] = 0;
+  // 邊緣柔化：緊貼透明區、顏色又偏向底色的像素，變半透明（去掉綠邊）
+  const a0 = new Uint8Array(w * h); for (let k = 0; k < w * h; k++) a0[k] = p[k * 4 + 3];
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    const k = y * w + x, i = k * 4; if (!a0[k]) continue;
+    if (a0[k - 1] && a0[k + 1] && a0[k - w] && a0[k + w]) continue;
+    const t = dist(i); if (t < tol * 2) { p[i + 3] = Math.round(255 * Math.max(0.15, (t - tol) / tol)); despill(p, i, bg); }
+  }
+  g.putImageData(d, 0, 0);
+}
+function despill(p, i, bg) { // 去掉邊緣被底色染到的顏色（綠幕最常見）
+  const mx = Math.max(bg[0], bg[1], bg[2]); if (mx < 120) return;
+  if (bg[1] === mx && p[i + 1] > Math.max(p[i], p[i + 2])) p[i + 1] = Math.max(p[i], p[i + 2]);
+}
+/* ---------- 找出角色範圍（忽略零星雜點） ---------- */
+function bbox(cv) {
+  const w = cv.width, h = cv.height, p = cv.getContext("2d").getImageData(0, 0, w, h).data;
+  const col = new Uint32Array(w), row = new Uint32Array(h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (p[(y * w + x) * 4 + 3] > 40) { col[x]++; row[y]++; }
+  const first = (a, n) => { for (let i = 0; i < a.length; i++) if (a[i] >= n) return i; return -1; };
+  const last = (a, n) => { for (let i = a.length - 1; i >= 0; i--) if (a[i] >= n) return i; return -1; };
+  const x0 = first(col, 3), x1 = last(col, 3), y0 = first(row, 3), y1 = last(row, 3);
+  return x0 < 0 || y0 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+/* ---------- 放進指定尺寸（留白、置中） ---------- */
+function fit(srcCv, box, W, H, pad, shrinkCanvas) {
+  const s = Math.min((W - 2 * pad) / box.w, (H - 2 * pad) / box.h);
+  const dw = Math.round(box.w * s), dh = Math.round(box.h * s);
+  let cw = W, ch = H;
+  if (shrinkCanvas) { cw = Math.min(W, dw + 2 * pad); ch = Math.min(H, dh + 2 * pad); cw += cw % 2; ch += ch % 2; cw = Math.min(cw, W); ch = Math.min(ch, H); }
+  const out = document.createElement("canvas"); out.width = cw; out.height = ch;
+  const g = out.getContext("2d"); g.imageSmoothingQuality = "high";
+  g.drawImage(srcCv, box.x, box.y, box.w, box.h, Math.round((cw - dw) / 2), Math.round((ch - dh) / 2), dw, dh);
+  return out;
+}
+
+function build() {
+  let lay = $("#layout").value;
+  if (lay === "auto") lay = img.width >= img.height * 1.15 ? "4x2" : img.height >= img.width * 1.15 ? "2x4" : "4x2";
+  const [cols, rows] = lay.split("x").map(Number), cw = img.width / cols, ch = img.height / rows, tol = +$("#tol").value;
+  stickers = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    if (stickers.length >= 8) break;
+    const cv = document.createElement("canvas"); cv.width = Math.floor(cw); cv.height = Math.floor(ch);
+    cv.getContext("2d").drawImage(img, c * cw, r * ch, cw, ch, 0, 0, cv.width, cv.height);
+    if (!$("#keepbg").checked) removeBg(cv, tol);
+    const box = bbox(cv);
+    stickers.push({ cell: cv, box, out: box ? fit(cv, box, SPEC.maxW, SPEC.maxH, SPEC.margin, true) : null });
+  }
+  if (mainIdx >= stickers.length) mainIdx = 0;
+  render();
+}
+function render() {
+  const grid = $("#grid"); grid.innerHTML = "";
+  stickers.forEach((s, i) => {
+    const d = document.createElement("div"); d.className = "st" + (i === mainIdx ? " main" : "");
+    if (s.out) d.appendChild(s.out); else d.insertAdjacentHTML("beforeend", "<p class='warn'>這一格是空的</p>");
+    d.insertAdjacentHTML("beforeend", `<div class="cap">${String(i + 1).padStart(2, "0")}.png　${s.out ? s.out.width + "×" + s.out.height : ""}${i === mainIdx ? "　（主圖）" : ""}</div>`);
+    d.onclick = () => { mainIdx = i; render(); };
+    grid.appendChild(d);
+  });
+  const m = stickers[mainIdx];
+  for (const [id, W, H, pad] of [["mainC", 240, 240, 10], ["tabC", 96, 74, 3]]) {
+    const c = $("#" + id), g = c.getContext("2d"); g.clearRect(0, 0, W, H);
+    if (m && m.box) g.drawImage(fit(m.cell, m.box, W, H, pad, false), 0, 0);
+  }
+  const ok = stickers.length === 8 && stickers.every(s => s.out);
+  $("#check").innerHTML = `<table><tr><th>LINE 規格</th><th>結果</th></tr>
+<tr><td>張數：8 張</td><td class="${stickers.length === 8 ? "ok" : "warn"}">${stickers.length} 張</td></tr>
+<tr><td>每張最大 370×320、長寬為偶數、留白約 10px</td><td class="${ok ? "ok" : "warn"}">${ok ? "符合" : "有空白格，請換排列方式或重新生成"}</td></tr>
+<tr><td>透明背景 PNG</td><td class="ok">符合</td></tr>
+<tr><td>主圖 240×240、標籤圖 96×74</td><td class="ok">符合</td></tr></table>`;
+  $("#dl").disabled = !ok;
+}
+
+/* ---------- ZIP（不壓縮，PNG 本身已壓縮） ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(files) {
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), crc = crc32(f.data), n = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, crc, true); h.setUint32(18, n, true); h.setUint32(22, n, true); h.setUint16(26, name.length, true);
+    parts.push(new Uint8Array(h.buffer), name, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, crc, true); c.setUint32(20, n, true); c.setUint32(24, n, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    cen.push(new Uint8Array(c.buffer), name);
+    off += 30 + name.length + n;
+  }
+  const size = cen.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: "application/zip" });
+}
+const png = cv => new Promise(r => cv.toBlob(b => b.arrayBuffer().then(a => r(new Uint8Array(a))), "image/png"));
+$("#dl").onclick = async () => {
+  const files = [];
+  for (let i = 0; i < stickers.length; i++) files.push({ name: String(i + 1).padStart(2, "0") + ".png", data: await png(stickers[i].out) });
+  files.push({ name: "main.png", data: await png($("#mainC")) }, { name: "tab.png", data: await png($("#tabC")) });
+  const big = files.filter(f => f.data.length > 1024 * 1024);
+  if (big.length) return alert("有圖片超過 1MB：" + big.map(f => f.name).join("、"));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(zip(files)); a.download = "LINE貼圖.zip"; a.click();
+};
+</script>
+</body>
+</html>
