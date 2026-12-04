@@ -79,13 +79,19 @@ ul.check{list-style:"☐ ";}
 .tool{display:inline-block;background:#06c755;color:#fff;font-weight:700;border-radius:10px;padding:10px 16px;text-decoration:none;margin:6px 0}
 .ex{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .ex button{position:static;background:#fff;color:#333;border:1px solid #ccc;font-weight:400}
+.rescue{margin-top:22px;border-top:2px dashed #ccc;padding-top:12px}
+.rescue h4{margin:0 0 4px;font-size:1.05rem}
+.rq{margin:14px 0 4px;font-weight:700}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;margin-right:6px;font-size:.85rem;color:#fff;background:#666}
+.tag.Codex{background:#111}.tag.Claude{background:#c15f3c}
+.rescue .pbox pre{min-height:0}
 </style>
 </head><body><div style="font:15px/1.6 system-ui,sans-serif;padding:10px max(16px,env(safe-area-inset-left));border-bottom:1px solid rgba(127,127,127,.25)"><a href="../" style="color:inherit">← 課程首頁</a>　·　<a href="第二天九宮格學習單.pdf" style="color:inherit">第二天九宮格學習單（PDF）</a></div>
 <header><div class="wrap"><h1>MISA × 程曦資訊｜企業 AI 應用實戰工作坊｜第二天 prompt</h1><nav><a href="#A1">任務一</a><a href="#A2">任務二</a><a href="#A3">任務三</a><a href="#A4">任務四</a><a href="#A5">任務五</a></nav></div></header>
 <main class="wrap">
-<div class="intro">① 先在網頁上填好<mark>黃色欄位</mark>（已預填青禾範例，可以不改；同名欄位填一次全部同步）　② 按「複製 prompt」　③ 貼上送出：任務一、三、四貼到 Claude 或 Codex；任務二貼到 ChatGPT；任務五貼到 Google Flow。<br>
+<div class="intro">① 先在網頁上填好<mark>黃色欄位</mark>（已預填青禾範例，可以不改；同名欄位填一次全部同步）　② 按「複製 prompt」　③ 貼上送出：任務一、三、四貼到 Claude 或 Codex（同一段 prompt，兩種都一樣；AI 卡住時，任務下方有「萬用句」可以複製）；任務二貼到 ChatGPT；任務五貼到 Google Flow。<br>
 想改其他字：按「編輯全文」，改完再按「複製 prompt」；「還原」回到原始內容。</div>
-<section class="task" id="A1"><div class="no">任務一</div><div class="body"><h3>看板：電腦 → 上網 → 資料庫</h3><p class="goal">貼一段 prompt，AI 分三個階段做你的經營看板：先只在電腦裡、再放上網、最後接上雲端資料庫。每個階段用手機試一次，親眼看到差別。</p><p class="where"><b>本人操作：</b>只做 4 件事：AI 要權限時按允許、登入 GitHub、在 GitHub 貼上一次 index.html、用手機掃 QR（加到主畫面、請同學回報）。</p><p class="then">講義上先填好黃色欄位（3 個數字照討論 1 寫的；不改就用青禾範例），再複製。整個任務一只要貼這一段：</p><div class="pbox" data-id="A1a"><div class="tools"><button class="copy" data-for="A1a">複製 prompt</button><button class="edit" data-for="A1a">編輯全文</button><button class="reset" data-for="A1a">還原</button></div><pre id="A1a">請幫我做一個手機用的「經營看板」App，分三個階段做，讓我親眼看到「只在電腦裡」「放上網」「接上資料庫」的差別。先把這段指示原文存成「執行指示.md」再開始；每完成一步，更新「執行紀錄.md」，並用一句話告訴我現在在做什麼。網頁一律用這個 App 的內建瀏覽器操作。
+<section class="task" id="A1"><div class="no">任務一</div><div class="body"><h3>看板：電腦 → 上網 → 資料庫</h3><p class="goal">貼一段 prompt，AI 分三個階段做你的經營看板：先只在電腦裡、再放上網、最後接上雲端資料庫。每個階段用手機試一次，親眼看到差別。</p><p class="where"><b>本人操作：</b>只做 3 件事：AI 要權限時按允許、在 GitHub 貼上一次 index.html、用手機掃 QR（加到主畫面、請同學回報）。GitHub 課前已經登入好。</p><p class="then">講義上先填好黃色欄位（3 個數字照討論 1 寫的；不改就用青禾範例），再複製。整個任務一只要貼這一段：</p><div class="pbox" data-id="A1a"><div class="tools"><button class="copy" data-for="A1a">複製 prompt</button><button class="edit" data-for="A1a">編輯全文</button><button class="reset" data-for="A1a">還原</button></div><pre id="A1a">請幫我做一個手機用的「經營看板」App，分三個階段做，讓我親眼看到「只在電腦裡」「放上網」「接上資料庫」的差別。先把這段指示原文存成「執行指示.md」再開始；每完成一步，更新「執行紀錄.md」，並用一句話告訴我現在在做什麼。網頁一律用這個 App 的內建瀏覽器操作。
 
 我的看板：
 - 公司：<span class="ph" contenteditable="true" spellcheck="false" data-key="公司名稱" data-hint="公司名稱">青禾食品</span>
@@ -126,13 +132,13 @@ ul.check{list-style:"☐ ";}
 - Project URL：https://hrtshhbaduxjhofdlkxi.supabase.co
 - Publishable key：sb_publishable_kGQcyWeualXxdIIhUc44yA_Ek66aSA1（本來就設計成可以公開，只能讀和新增）
 - 資料表 readings：board、metric（m1/m2/m3）、value、reporter、day、created_at。只能讀和新增，不能改、不能刪。
-- 這兩行只在階段三寫進 config.json；階段一、二的檔案裡都不要出現。
+- 這兩行只在階段三寫進 config.json；階段一、二的 index.html、manifest.json、icon.svg 裡都不要出現（「執行指示.md」照原文完整保存，包含這兩行，不要換成代替文字）。
 
 請依序做三個階段；每個階段做完就停下來，等我回覆「繼續」：
 
 階段一｜只在電腦裡
 1. 在目前的資料夾寫好 index.html、manifest.json、icon.svg。
-2. 先用內建瀏覽器打開 index.html 檢查畫面：模式列是「💻 本機檔案」、3 張卡片都有數字和燈號、沒有錯誤訊息（內建瀏覽器只會顯示預覽快照，網址不是真的）。
+2. 用程式檢查 index.html（不要用內建瀏覽器打開電腦裡的檔案）：本機模式下 3 張卡片都有數字和燈號、紅黃綠燈判斷正確、沒有錯誤。
 3. 用指令以電腦的預設瀏覽器打開 index.html（Windows：start &quot;&quot; &quot;index.html 的完整路徑&quot;；Mac：open index.html），讓我看到真正的 file:// 網址。
 4. 然後說：「⏸ 請你本人操作：電腦上已經用瀏覽器打開你的看板。① 確認最上面寫『💻 本機檔案』；② 按右上角『QR』，用手機掃，看看打不打得開。看完回覆『繼續』。」
 
@@ -154,6 +160,7 @@ ul.check{list-style:"☐ ";}
 - 課堂資料庫的 Publishable key 只寫進 config.json；不要找、不要用任何 Secret key 或 service_role key。不要登入或操作 Supabase 網站。
 - 不做登入功能；資料一律用虛構的數字。
 - 網頁上的連結如果會開新分頁，改用網址直接前往同一個分頁。內建瀏覽器很窄時，請我把瀏覽器窗格拉寬。
+- 電腦裡的檔案（file://）不要用內建瀏覽器打開，用程式檢查就好；內建瀏覽器只用來開 https 網址（GitHub、放上網的看板）。
 - 遇到下列步驟一律停下來，用「⏸ 請你本人操作：」開頭告訴我要做什麼，等我回覆「好了」或「繼續」才往下做：
   ① 登入任何網站、輸入密碼或驗證碼；
   ② 在 GitHub 編輯器貼上程式（點編輯區 → Ctrl+A → Ctrl+V，Mac 用 Cmd）；
@@ -161,7 +168,7 @@ ul.check{list-style:"☐ ";}
 - 不要刪除任何既有的 repo、檔案或資料。
 - 同一個問題試 2 次還不行，就停下來說明狀況和建議，不要一直重試。
 
-全部完成後，用表格回報：看板網址、回報數字網址、看板代號、3 個數字與紅燈條件、目前版本號；再用三句話說明三個階段的差別（在電腦裡、在網路上、接上資料庫）。請用繁體中文（台灣用語）。</pre></div></div></section><section class="task" id="A2"><div class="no">任務二</div><div class="body"><h3>自己的 LINE 貼圖</h3><p class="goal">上傳自己的照片，ChatGPT 畫出 8 格 Q 版貼圖；貼圖小幫手切成 LINE 規格；本人送審。午餐前送出。</p><p class="where"><b>本人操作：</b>全部本人做：上傳照片、選貼圖、登入 LINE Creators Market、填寫貼圖資訊、上傳 ZIP、按「申請審核」。</p><a class="tool" href="貼圖小幫手.html" target="_blank">打開貼圖小幫手（切圖、去背、打包 ZIP）</a><p class="then">在 ChatGPT（網頁或 App）先上傳一張照片，再貼上這段（8 句話可以改）：</p><div class="pbox" data-id="A2a"><div class="tools"><button class="copy" data-for="A2a">複製 prompt</button><button class="edit" data-for="A2a">編輯全文</button><button class="reset" data-for="A2a">還原</button></div><pre id="A2a">請用我上傳的照片，把照片裡的人畫成可愛的 Q 版卡通人物，做成一組 LINE 貼圖：
+全部完成後，用表格回報：看板網址、回報數字網址、看板代號、3 個數字與紅燈條件、目前版本號；再用三句話說明三個階段的差別（在電腦裡、在網路上、接上資料庫）。請用繁體中文（台灣用語）。</pre></div><div class="rescue"><h4>AI 卡住、停下來不動時：複製這句萬用句回覆它（Claude、Codex 都一樣）</h4><div class="pbox" data-id="A1r0"><div class="tools"><button class="copy" data-for="A1r0">複製萬用句</button><button class="edit" data-for="A1r0">編輯全文</button><button class="reset" data-for="A1r0">還原</button></div><pre id="A1r0">請讀「執行指示.md」和「執行紀錄.md」，從還沒完成的那一步接著做；電腦裡的檔案不用內建瀏覽器打開，用程式檢查就好；需要課堂資料庫的設定就照執行指示.md；做到要我本人操作的地方再停下來。</pre></div><p class="hint">貼了還是不動，就舉手請助教。</p></div></div></section><section class="task" id="A2"><div class="no">任務二</div><div class="body"><h3>自己的 LINE 貼圖</h3><p class="goal">上傳自己的照片，ChatGPT 畫出 8 格 Q 版貼圖；貼圖小幫手切成 LINE 規格；本人送審。午餐前送出。</p><p class="where"><b>本人操作：</b>全部本人做：上傳照片、選貼圖、登入 LINE Creators Market、填寫貼圖資訊、上傳 ZIP、按「申請審核」。</p><a class="tool" href="貼圖小幫手.html" target="_blank">打開貼圖小幫手（切圖、去背、打包 ZIP）</a><p class="then">在 ChatGPT（網頁或 App）先上傳一張照片，再貼上這段（8 句話可以改）：</p><div class="pbox" data-id="A2a"><div class="tools"><button class="copy" data-for="A2a">複製 prompt</button><button class="edit" data-for="A2a">編輯全文</button><button class="reset" data-for="A2a">還原</button></div><pre id="A2a">請用我上傳的照片，把照片裡的人畫成可愛的 Q 版卡通人物，做成一組 LINE 貼圖：
 - 一張橫式圖片，4 欄 × 2 列，共 8 格；每格一個不同的姿勢和表情，格子之間留足夠空白，角色和文字不要超出自己的格子。
 - 每格角色外圍加一圈白色粗描邊。
 - 背景整張都是純綠色（#00FF00），不要漸層、陰影、格線或邊框。
@@ -181,13 +188,14 @@ ul.check{list-style:"☐ ";}
 4. QR 多一個「主管回報」；底部分頁列加「主管回報」，待裁示件數用紅色小圓點標在「看板」上。
 5. APP_VERSION 加 1。其他功能不要動。
 
-順序：改好 index.html，在內建瀏覽器打開確認 → 前往 https://github.com/帳號/repo/edit/main/index.html，把新的 index.html 放進剪貼簿，請我本人貼上 → 我回覆「好了」後你按 Commit changes → 告訴我手機大約幾點會自動換成新版 → 在內建瀏覽器打開看板網址，按「QR」切到「主管回報」給同組同學掃。
+順序：改好 index.html，用程式檢查沒有錯誤 → 前往 https://github.com/帳號/repo/edit/main/index.html，把新的 index.html 放進剪貼簿，請我本人貼上 → 我回覆「好了」後你按 Commit changes → 告訴我手機大約幾點會自動換成新版 → 約 1～2 分鐘後在內建瀏覽器打開看板網址，確認版本號已經加 1，按「QR」切到「主管回報」給同組同學掃。
 
 做法要求：
 - 程式先寫在資料夾；要貼進 GitHub 編輯器的內容，用指令放進剪貼簿（中文不能變亂碼），請我本人貼上；你不要在網頁編輯器裡打字或按 Ctrl+V。
 - 課堂資料庫的 Publishable key 只寫進 config.json；不要找、不要用任何 Secret key 或 service_role key。不要登入或操作 Supabase 網站。
 - 不做登入功能；資料一律用虛構的數字。
 - 網頁上的連結如果會開新分頁，改用網址直接前往同一個分頁。內建瀏覽器很窄時，請我把瀏覽器窗格拉寬。
+- 電腦裡的檔案（file://）不要用內建瀏覽器打開，用程式檢查就好；內建瀏覽器只用來開 https 網址（GitHub、放上網的看板）。
 - 遇到下列步驟一律停下來，用「⏸ 請你本人操作：」開頭告訴我要做什麼，等我回覆「好了」或「繼續」才往下做：
   ① 登入任何網站、輸入密碼或驗證碼；
   ② 在 GitHub 編輯器貼上程式（點編輯區 → Ctrl+A → Ctrl+V，Mac 用 Cmd）；
@@ -195,10 +203,10 @@ ul.check{list-style:"☐ ";}
 - 不要刪除任何既有的 repo、檔案或資料。
 - 同一個問題試 2 次還不行，就停下來說明狀況和建議，不要一直重試。
 
-完成後列出：主管回報網址、目前版本號，以及測試步驟（同學掃 QR 回報 → 我在看板裁示 → 同學重新整理看到裁示）。</pre></div></div></section><section class="task" id="A4"><div class="no">任務四</div><div class="body"><h3>手機開著，邊說邊改</h3><p class="goal">手機立在桌上、看板開著；你跟 AI 說要改什麼，約 1～2 分鐘後手機自己換成新版。</p><p class="where"><b>本人操作：</b>說要改什麼、在 GitHub 貼上新網頁；看手機有沒有照你的意思改。</p><p class="then">點一個例子，填進下面的黃色欄位：</p><div class="ex"><button type="button" class="exb">紅燈的卡片排最上面，整張變成淡紅色</button><button type="button" class="exb">每張卡片加上「本週平均」</button><button type="button" class="exb">數字再大一倍，老花眼也看得清楚</button><button type="button" class="exb">換成我們公司的顏色：深綠色</button><button type="button" class="exb">打開看板先跳出今天的紅燈有哪些</button><button type="button" class="exb">多一個數字「應收帳款逾期金額」，超過 50 萬紅燈</button></div><p class="then">把【你想改什麼】換成你的話（可以參考下面的例子），每改一次貼一次：</p><div class="pbox" data-id="A4a"><div class="tools"><button class="copy" data-for="A4a">複製 prompt</button><button class="edit" data-for="A4a">編輯全文</button><button class="reset" data-for="A4a">還原</button></div><pre id="A4a">我想把看板改成這樣：<span class="ph" contenteditable="true" spellcheck="false" data-key="你想改什麼" data-hint="你想改什麼">紅燈的卡片排最上面，整張變成淡紅色</span>
+完成後列出：主管回報網址、目前版本號，以及測試步驟（同學掃 QR 回報 → 我在看板裁示 → 同學重新整理看到裁示）。</pre></div><div class="rescue"><h4>AI 卡住、停下來不動時：複製這句萬用句回覆它（Claude、Codex 都一樣）</h4><div class="pbox" data-id="A3r0"><div class="tools"><button class="copy" data-for="A3r0">複製萬用句</button><button class="edit" data-for="A3r0">編輯全文</button><button class="reset" data-for="A3r0">還原</button></div><pre id="A3r0">請讀「執行指示.md」和「執行紀錄.md」，從還沒完成的那一步接著做；電腦裡的檔案不用內建瀏覽器打開，用程式檢查就好；需要課堂資料庫的設定就照執行指示.md；做到要我本人操作的地方再停下來。</pre></div><p class="hint">貼了還是不動，就舉手請助教。</p></div></div></section><section class="task" id="A4"><div class="no">任務四</div><div class="body"><h3>手機開著，邊說邊改</h3><p class="goal">手機立在桌上、看板開著；你跟 AI 說要改什麼，約 1～2 分鐘後手機自己換成新版。</p><p class="where"><b>本人操作：</b>說要改什麼、在 GitHub 貼上新網頁；看手機有沒有照你的意思改。</p><p class="then">點一個例子，填進下面的黃色欄位：</p><div class="ex"><button type="button" class="exb">紅燈的卡片排最上面，整張變成淡紅色</button><button type="button" class="exb">每張卡片加上「本週平均」</button><button type="button" class="exb">數字再大一倍，老花眼也看得清楚</button><button type="button" class="exb">換成我們公司的顏色：深綠色</button><button type="button" class="exb">打開看板先跳出今天的紅燈有哪些</button><button type="button" class="exb">多一個數字「應收帳款逾期金額」，超過 50 萬紅燈</button></div><p class="then">把【你想改什麼】換成你的話（可以參考下面的例子），每改一次貼一次：</p><div class="pbox" data-id="A4a"><div class="tools"><button class="copy" data-for="A4a">複製 prompt</button><button class="edit" data-for="A4a">編輯全文</button><button class="reset" data-for="A4a">還原</button></div><pre id="A4a">我想把看板改成這樣：<span class="ph" contenteditable="true" spellcheck="false" data-key="你想改什麼" data-hint="你想改什麼">紅燈的卡片排最上面，整張變成淡紅色</span>
 
-請只改我說的地方，其他功能不要動；APP_VERSION 加 1。要多一個數字，就加在設定區（id 接著用 m4），不用改資料庫。改好後在內建瀏覽器打開確認，再前往 https://github.com/帳號/repo/edit/main/index.html，用「⏸ 請你本人操作：」請我貼上新的 index.html，等我回覆「好了」再按 Commit changes。
-完成後用三行告訴我：改了什麼、現在是第幾版、手機大約幾點會自動換成新版。</pre></div></div></section><section class="task" id="A5"><div class="no">任務五</div><div class="body"><h3>卡通的自己開口說話</h3><p class="goal">在 Google Flow 用貼圖主圖建立「角色」並選語音，貼上場景 prompt，生成一支 8 秒、會說話的直式短片，傳到 LINE 給家人。</p><p class="where"><b>本人操作：</b>全部本人做：登入 Flow、上傳圖片、選語音、貼 prompt、按生成、下載、傳 LINE。</p><p class="then">四個場景挑一個，只要改那一句台詞（8 秒說得完，約 15 個字以內）：</p><div class="pbox" data-id="A5a"><div class="tools"><button class="copy" data-for="A5a">複製 prompt</button><button class="edit" data-for="A5a">編輯全文</button><button class="reset" data-for="A5a">還原</button></div><pre id="A5a">The character sits at a tidy office desk in the early evening. A warm desk lamp is on, and city lights glow through the window behind. It waves one hand. The character looks into the camera, smiles warmly and says: &quot;<span class="ph" contenteditable="true" spellcheck="false" data-key="辦公室台詞" data-hint="辦公室台詞">今天會晚一點回家，你們先吃飯喔！</span>&quot;
+請只改我說的地方，其他功能不要動；APP_VERSION 加 1。要多一個數字，就加在設定區（id 接著用 m4），不用改資料庫。改好後用程式檢查沒有錯誤，再前往 https://github.com/帳號/repo/edit/main/index.html，用「⏸ 請你本人操作：」請我貼上新的 index.html，等我回覆「好了」再按 Commit changes；約 1～2 分鐘後在內建瀏覽器打開看板網址，確認版本號已經加 1。
+完成後用三行告訴我：改了什麼、現在是第幾版、手機大約幾點會自動換成新版。</pre></div><div class="rescue"><h4>AI 卡住、停下來不動時：複製這句萬用句回覆它（Claude、Codex 都一樣）</h4><div class="pbox" data-id="A4r0"><div class="tools"><button class="copy" data-for="A4r0">複製萬用句</button><button class="edit" data-for="A4r0">編輯全文</button><button class="reset" data-for="A4r0">還原</button></div><pre id="A4r0">請讀「執行指示.md」和「執行紀錄.md」，從還沒完成的那一步接著做；電腦裡的檔案不用內建瀏覽器打開，用程式檢查就好；需要課堂資料庫的設定就照執行指示.md；做到要我本人操作的地方再停下來。</pre></div><p class="hint">貼了還是不動，就舉手請助教。</p></div></div></section><section class="task" id="A5"><div class="no">任務五</div><div class="body"><h3>卡通的自己開口說話</h3><p class="goal">在 Google Flow 用貼圖主圖建立「角色」並選語音，貼上場景 prompt，生成一支 8 秒、會說話的直式短片，傳到 LINE 給家人。</p><p class="where"><b>本人操作：</b>全部本人做：登入 Flow、上傳圖片、選語音、貼 prompt、按生成、下載、傳 LINE。</p><p class="then">四個場景挑一個，只要改那一句台詞（8 秒說得完，約 15 個字以內）：</p><div class="pbox" data-id="A5a"><div class="tools"><button class="copy" data-for="A5a">複製 prompt</button><button class="edit" data-for="A5a">編輯全文</button><button class="reset" data-for="A5a">還原</button></div><pre id="A5a">The character sits at a tidy office desk in the early evening. A warm desk lamp is on, and city lights glow through the window behind. It waves one hand. The character looks into the camera, smiles warmly and says: &quot;<span class="ph" contenteditable="true" spellcheck="false" data-key="辦公室台詞" data-hint="辦公室台詞">今天會晚一點回家，你們先吃飯喔！</span>&quot;
 Medium close-up, slow gentle push-in, soft natural light, warm and heartwarming mood, high detail.
 Speaking Chinese with a Taiwanese accent.</pre></div><p class="then">場景 B｜過年拜年</p><div class="pbox" data-id="A5m0"><div class="tools"><button class="copy" data-for="A5m0">複製 prompt</button><button class="edit" data-for="A5m0">編輯全文</button><button class="reset" data-for="A5m0">還原</button></div><pre id="A5m0">The character stands in a cozy living room decorated for Lunar New Year, with red lanterns, spring couplets and a plate of tangerines. It cups its hands and bows slightly in a traditional New Year greeting. The character looks into the camera, smiles warmly and says: &quot;<span class="ph" contenteditable="true" spellcheck="false" data-key="拜年台詞" data-hint="拜年台詞">新年快樂，祝大家身體健康！</span>&quot;
 Medium close-up, slow gentle push-in, soft natural light, warm and heartwarming mood, high detail.
