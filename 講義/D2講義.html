@@ -83,21 +83,59 @@ ul.check{list-style:"☐ ";}
 .rescue h4{margin:0 0 4px;font-size:1.05rem}
 .rq{margin:14px 0 4px;font-weight:700}
 .rescue .pbox pre{min-height:0}
+.mine{border:2px solid #e0b400;border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--paper)}
+.mine div{margin:8px 0;line-height:1.7}
+.mine label{display:inline-block;min-width:6.5em;font-weight:700}
+.ind{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
+.ind th,.ind td{border:1px solid var(--rule);padding:6px 8px;vertical-align:top;text-align:left}
+.ind th{background:var(--tip)}
+.ind td small{display:block;color:var(--muted)}
+.ind button{position:static;margin-top:4px}
+.good{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.good div{background:var(--tip);border-radius:10px;padding:8px 10px;font-size:.92rem}
+@media (max-width:640px){.good{grid-template-columns:1fr}.ind{font-size:.85rem}}
+.home{background:var(--tip);border-radius:10px;padding:8px 14px;margin:10px 0}
+.home ol{margin:4px 0 0;padding-left:1.4em}
+.need{outline:3px solid #e3162b;outline-offset:2px}
 </style>
 </head><body><div style="font:15px/1.6 system-ui,sans-serif;padding:10px max(16px,env(safe-area-inset-left));border-bottom:1px solid rgba(127,127,127,.25)"><a href="../" style="color:inherit">← 課程首頁</a>　·　<a href="第二天九宮格學習單.pdf" style="color:inherit">第二天九宮格學習單（PDF）</a></div>
-<header><div class="wrap"><h1>MISA × 程曦資訊｜企業 AI 應用實戰工作坊｜第二天 prompt</h1><nav><a href="#A1">任務一</a><a href="#A2">任務二</a><a href="#A3">任務三</a><a href="#A4">任務四</a><a href="#A5">任務五</a></nav></div></header>
+<header><div class="wrap"><h1>MISA × 程曦資訊｜企業 AI 應用實戰工作坊｜第二天 prompt</h1><nav><a href="#T1">討論 1</a><a href="#A1">任務一</a><a href="#A2">任務二</a><a href="#A3">任務三</a><a href="#A4">任務四</a><a href="#A5">任務五</a></nav></div></header>
 <main class="wrap">
-<div class="intro">① 先在網頁上填好<mark>黃色欄位</mark>（已預填青禾範例，可以不改；同名欄位填一次全部同步）　② 按「複製 prompt」　③ 貼上送出：任務一、三、四貼到 Claude 或 Codex（同一段 prompt，兩種都一樣；AI 卡住時，任務下方有「萬用句」可以複製）；任務二貼到 ChatGPT；任務五貼到 Google Flow。<br>
+<div class="intro">① 先在「討論 1」填好你的公司和 3 個數字（<mark>黃色欄位</mark>；同名欄位填一次全部同步，存在這台瀏覽器）　② 按「複製 prompt」　③ 貼上送出：任務一、三、四貼到 Claude 或 Codex（同一段 prompt，兩種都一樣；AI 卡住時，任務下方有「萬用句」可以複製）；任務二貼到 ChatGPT；任務五貼到 Google Flow。<br>
 想改其他字：按「編輯全文」，改完再按「複製 prompt」；「還原」回到原始內容。</div>
-<section class="task" id="A1"><div class="no">任務一</div><div class="body"><h3>看板：電腦 → 上網 → 資料庫</h3><p class="goal">貼一段 prompt，AI 分三個階段做你的經營看板：先只在電腦裡、再放上網、最後接上雲端資料庫。每個階段用手機試一次，親眼看到差別。</p><p class="where"><b>本人操作：</b>只做 3 件事：AI 要權限時按允許、在 GitHub 貼上一次 index.html、用手機掃 QR（加到主畫面、請同學回報）。GitHub 課前已經登入好。</p><p class="then">講義上先填好黃色欄位（3 個數字照討論 1 寫的；不改就用青禾範例），再複製。整個任務一只要貼這一段：</p><div class="pbox" data-id="A1a"><div class="tools"><button class="copy" data-for="A1a">複製 prompt</button><button class="edit" data-for="A1a">編輯全文</button><button class="reset" data-for="A1a">還原</button></div><pre id="A1a">請幫我做一個手機用的「經營看板」App，分三個階段做，讓我親眼看到「只在電腦裡」「放上網」「接上資料庫」的差別。先把這段指示原文存成「執行指示.md」再開始；每完成一步，更新「執行紀錄.md」，並用一句話告訴我現在在做什麼。網頁一律用這個 App 的內建瀏覽器操作。
+<section class="task" id="T1"><div class="no">討論 1</div><div class="body">
+<h3>你公司最重要的 3 個數字</h3>
+<p class="goal">每天早上打開手機，先看哪 3 個數字？在這裡定稿，<b>任務一的看板就用這 3 個數字</b>（下面的欄位跟任務一～四的 prompt 自動同步）。</p>
+<div class="good"><div><b>① 每天或每週會變</b><br>一年才變一次的，早上看不出東西</div><div><b>② 紅燈寫得出數字</b><br>「低於多少」「超過幾天」，AI 才做得出來</div><div><b>③ 紅燈時知道要做什麼決定</b><br>說不出決定的，只是好奇</div></div>
+<p class="then">先回答三個問題，答案裡就有你的數字：</p>
+<ol class="dig"><li><b>去年最痛的一次</b>（掉單、呆帳、壓貨、客戶被搶）：哪個數字早兩週知道，就不會那麼痛？</li><li><b>你最常打電話追問主管的數字</b>是什麼？</li><li><b>出國一個月，每天只收一則簡訊</b>：要看到什麼，你才睡得著？</li></ol>
+<p class="then">營收是月底的成績單；3 個數字裡至少放一個「早知道」的（客戶多久沒下單、延誤中的訂單、逾期帳款）。最好錢、生意、交付各一個。看你的產業怎麼寫，再改成你公司的：</p>
+<table class="ind"><tr><th>產業</th><th>💰 錢</th><th>🤝 生意</th><th>🚚 交付</th><th>也常見</th></tr><tr><th>🚢 貿易｜出口接單<br><button type="button" class="indb" data-i="0">用這組當起點</button></th><td><b>💰 錢</b><br>應收帳款逾期 60 天以上金額（萬元），目標 0，超過 100 紅燈<small>海外客戶出事，通常先從拖款開始；誰給你：財務</small></td><td><b>🤝 生意</b><br>45 天以上沒下單的主力客戶（家），目標 0，超過 2 紅燈<small>客戶被對手搶走，這裡最早看得到；誰給你：業務主管</small></td><td><b>🚚 交付</b><br>延誤中的訂單（筆），目標 0，超過 3 紅燈<small>工廠或船期一拖，客戶第一通電話打給你；誰給你：船務</small></td><td><small>報價轉單率、接單毛利率、美元匯率對毛利的影響</small></td></tr><tr><th>📦 貿易｜進口內銷、代理<br><button type="button" class="indb" data-i="1">用這組當起點</button></th><td><b>💰 錢</b><br>180 天沒動的庫存金額（萬元），目標 50，超過 150 紅燈<small>貨壓在倉庫，就是現金壓著；誰給你：採購／倉管</small></td><td><b>🤝 生意</b><br>本月新接單金額（萬元），目標 800，低於 500 紅燈<small>下個月的出貨和營收；誰給你：業務主管</small></td><td><b>🚚 交付</b><br>主力品項缺貨數（項），目標 0，超過 3 紅燈<small>缺貨一次，訂單就跑去對手那裡；誰給你：採購</small></td><td><small>應收帳款逾期、到港延誤櫃數、美元匯率</small></td></tr><tr><th>🏠 包租代管、修繕<br><button type="button" class="indb" data-i="2">用這組當起點</button></th><td><b>💰 錢</b><br>本月租金未收戶數（戶），目標 0，超過 5 紅燈<small>錢還在房客手上，房東分潤也跟著拖；誰給你：租務</small></td><td><b>🤝 生意</b><br>空置 30 天以上的物件（間），目標 0，超過 3 紅燈<small>空一天少一天租金，房東也會開始問；誰給你：招租</small></td><td><b>🚚 交付</b><br>7 天還沒結案的修繕工單（件），目標 0，超過 5 紅燈<small>房客抱怨、房東不續約，都從這裡開始；誰給你：工務</small></td><td><small>新委託物件數、60 天內到期還沒續約的合約、房東分潤待撥金額</small></td></tr><tr><th>🏭 製造（自有工廠）<br><button type="button" class="indb" data-i="3">用這組當起點</button></th><td><b>💰 錢</b><br>毛利率（%），目標 25，低於 18 紅燈<small>原料漲價、接到虧錢的單，這裡先知道；誰給你：財務</small></td><td><b>🤝 生意</b><br>本月新訂單金額（萬元），目標 1500，低於 1000 紅燈<small>下個月產線會不會空；誰給你：業務主管</small></td><td><b>🚚 交付</b><br>產品良率（%），目標 98，低於 95 紅燈<small>品質出事，客訴和成本一起來；誰給你：廠長</small></td><td><small>訂單達交率、設備稼動率、原料庫存天數</small></td></tr></table>
+<p class="hint">表上的目標與紅燈都是舉例。今天的回報數值一律虛構，不要寫真實營收。</p>
+<p class="then">定稿（填好後，往下到任務一按「複製 prompt」就會帶進去）：</p>
+<div class="mine" id="mine"><div><label>公司</label><span class="ph" contenteditable="true" spellcheck="false" data-key="公司名稱" data-hint="你的公司名稱"></span></div><div><label>產業</label><span class="ph" contenteditable="true" spellcheck="false" data-key="產業" data-hint="例：貿易／進出口"></span></div><div><label>英文名稱</label><span class="ph" contenteditable="true" spellcheck="false" data-key="英文名稱" data-hint="英文小寫，例：tuochang-board"></span></div><div><label>數字一</label><span class="ph" contenteditable="true" spellcheck="false" data-key="數字一" data-hint="💰 錢：名稱（單位），目標 X，低於 Y 紅燈"></span></div><div><label>數字二</label><span class="ph" contenteditable="true" spellcheck="false" data-key="數字二" data-hint="🤝 生意：名稱（單位），目標 X，低於 Y 紅燈"></span></div><div><label>數字三</label><span class="ph" contenteditable="true" spellcheck="false" data-key="數字三" data-hint="🚚 交付：名稱（單位），目標 X，超過 Y 紅燈"></span></div></div>
+<p class="then">寫不出來？讓 AI 問你（第一天的大絕招）：複製這段，貼到 ChatGPT 或 Claude（手機也可以），回答它的問題，最後把它列的 3 行貼回上面。</p>
+<div class="pbox" data-id="T1c"><div class="tools"><button class="copy" data-for="T1c">複製「讓 AI 問你」</button><button class="edit" data-for="T1c">編輯全文</button><button class="reset" data-for="T1c">還原</button></div><pre id="T1c">你是一位熟悉「<span class="ph" contenteditable="true" spellcheck="false" data-key="產業" data-hint="例：貿易／進出口"></span>」的經營顧問。我是<span class="ph" contenteditable="true" spellcheck="false" data-key="公司名稱" data-hint="你的公司名稱"></span>的董事長，要做一個手機經營看板，每天早上先看 3 個數字。請用訪談的方式幫我找出這 3 個數字：
+- 一次只問我一個問題，最多 6 題，每題我一兩句話就答得出來。先從我的經驗問起，例如：
+  1. 過去一年最痛的一次（掉單、呆帳、客訴、壓貨、客戶被搶）是什麼？哪個數字如果早兩週知道，就不會這麼痛？
+  2. 我最常打電話追問主管的是哪個數字？
+  3. 如果我出國一個月，每天只能收一則簡訊，要看到什麼才睡得著？
+- 優先挑「早知道」的數字（例如詢價、客戶多久沒下單、逾期帳款、延誤中的訂單），不要只挑營收這種月底才看得到的成績單。
+- 3 個數字最好分別看錢、生意、交付；每個都要過三關：每天或每週會變；紅燈寫得出數字；紅燈時我知道要做什麼決定。
+- 問完後，照這個格式列 3 行，每行一個數字（名稱裡不要用「超過、低於」，改寫成「45 天以上」這種說法）：
+  名稱（單位），目標 X，低於（或超過）Y 紅燈
+- 每個數字再補一句：為什麼重要、誰負責提供、紅燈時我該做的第一個決定。
+- 目標與紅燈用合理的大概數字就好，我不會提供真實營收。請用繁體中文（台灣用語）。</pre></div>
+</div></section><section class="task" id="A1"><div class="no">任務一</div><div class="body"><h3>看板：電腦 → 上網 → 資料庫</h3><p class="goal">貼一段 prompt，AI 分三個階段做你的經營看板：先只在電腦裡、再放上網、最後接上雲端資料庫。每個階段用手機試一次，親眼看到差別。</p><p class="where"><b>本人操作：</b>只做 3 件事：AI 要權限時按允許、在 GitHub 貼上一次 index.html、用手機掃 QR（加到主畫面、請同學回報）。GitHub 課前已經登入好。</p><p class="then">公司、產業、3 個數字在「討論 1」填過就會自動帶進來（沒填，複製鍵會提醒你）。整個任務一只要貼這一段：</p><div class="pbox" data-id="A1a"><div class="tools"><button class="copy" data-for="A1a">複製 prompt</button><button class="edit" data-for="A1a">編輯全文</button><button class="reset" data-for="A1a">還原</button></div><pre id="A1a">請幫我做一個手機用的「經營看板」App，分三個階段做，讓我親眼看到「只在電腦裡」「放上網」「接上資料庫」的差別。先把這段指示原文存成「執行指示.md」再開始；每完成一步，更新「執行紀錄.md」，並用一句話告訴我現在在做什麼。網頁一律用這個 App 的內建瀏覽器操作。
 
 我的看板：
-- 公司：<span class="ph" contenteditable="true" spellcheck="false" data-key="公司名稱" data-hint="公司名稱">青禾食品</span>
-- 英文名稱（GitHub repo 用這個）：<span class="ph" contenteditable="true" spellcheck="false" data-key="英文名稱" data-hint="英文名稱">qinghe-board</span>
-- 每天早上最想先看到的 3 個數字（名稱、單位、目標、什麼情況算紅燈）：
-  1. <span class="ph" contenteditable="true" spellcheck="false" data-key="數字一" data-hint="數字一">今日出貨達成率（%），目標 100，低於 90 紅燈</span>
-  2. <span class="ph" contenteditable="true" spellcheck="false" data-key="數字二" data-hint="數字二">準時出貨率（%），目標 95，低於 90 紅燈</span>
-  3. <span class="ph" contenteditable="true" spellcheck="false" data-key="數字三" data-hint="數字三">產品良率（%），目標 98，低於 96 紅燈</span>
+- 公司：<span class="ph" contenteditable="true" spellcheck="false" data-key="公司名稱" data-hint="你的公司名稱"></span>（產業：<span class="ph" contenteditable="true" spellcheck="false" data-key="產業" data-hint="例：貿易／進出口"></span>）
+- 英文名稱（GitHub repo 用這個）：<span class="ph" contenteditable="true" spellcheck="false" data-key="英文名稱" data-hint="英文小寫，例：tuochang-board"></span>
+- 每天早上最想先看到的 3 個數字（討論 1 我自己定的；名稱、單位、目標、什麼情況算紅燈）：
+  1. <span class="ph" contenteditable="true" spellcheck="false" data-key="數字一" data-hint="💰 錢：名稱（單位），目標 X，低於 Y 紅燈"></span>
+  2. <span class="ph" contenteditable="true" spellcheck="false" data-key="數字二" data-hint="🤝 生意：名稱（單位），目標 X，低於 Y 紅燈"></span>
+  3. <span class="ph" contenteditable="true" spellcheck="false" data-key="數字三" data-hint="🚚 交付：名稱（單位），目標 X，超過 Y 紅燈"></span>
+- 看板上的 3 張卡片就用這 3 個數字，不要換成別的範例。哪個數字沒寫清楚單位、目標或紅燈條件，先用一句話問我，不要自己猜。
 
 看板長這樣：
 - 最上面：「公司名稱＋經營看板」、更新時間與「第幾版」，右上角「QR」按鈕；下面一條「模式列」，說明看板現在在哪裡（三種模式見下方）。
@@ -166,14 +204,37 @@ ul.check{list-style:"☐ ";}
 - 不要刪除任何既有的 repo、檔案或資料。
 - 同一個問題試 2 次還不行，就停下來說明狀況和建議，不要一直重試。
 
-全部完成後，用表格回報：看板網址、回報數字網址、看板代號、3 個數字與紅燈條件、目前版本號；再用三句話說明三個階段的差別（在電腦裡、在網路上、接上資料庫）。請用繁體中文（台灣用語）。</pre></div><div class="rescue"><h4>AI 卡住、停下來不動時：複製這句萬用句回覆它（Claude、Codex 都一樣）</h4><div class="pbox" data-id="A1r0"><div class="tools"><button class="copy" data-for="A1r0">複製萬用句</button><button class="edit" data-for="A1r0">編輯全文</button><button class="reset" data-for="A1r0">還原</button></div><pre id="A1r0">請讀「執行指示.md」和「執行紀錄.md」，從還沒完成的那一步接著做；電腦裡的檔案不用內建瀏覽器打開，用程式檢查就好；需要課堂資料庫的設定就照執行指示.md；做到要我本人操作的地方再停下來。</pre></div><p class="hint">貼了還是不動，就舉手請助教。</p></div></div></section><section class="task" id="A2"><div class="no">任務二</div><div class="body"><h3>自己的 LINE 貼圖</h3><p class="goal">上傳自己的照片，ChatGPT 畫出 8 格 Q 版貼圖；貼圖小幫手切成 LINE 規格；本人送審。午餐前送出。</p><p class="where"><b>本人操作：</b>全部本人做：上傳照片、選貼圖、登入 LINE Creators Market、填寫貼圖資訊、上傳 ZIP、按「申請審核」。</p><a class="tool" href="貼圖小幫手.html" target="_blank">打開貼圖小幫手（切圖、去背、打包 ZIP）</a><p class="then">在 ChatGPT（網頁或 App）先上傳一張照片，再貼上這段（8 句話可以改）：</p><div class="pbox" data-id="A2a"><div class="tools"><button class="copy" data-for="A2a">複製 prompt</button><button class="edit" data-for="A2a">編輯全文</button><button class="reset" data-for="A2a">還原</button></div><pre id="A2a">請用我上傳的照片，把照片裡的人畫成可愛的 Q 版卡通人物，做成一組 LINE 貼圖：
+全部完成後，用表格回報：看板網址、回報數字網址、看板代號、3 個數字與紅燈條件、目前版本號；再用三句話說明三個階段的差別（在電腦裡、在網路上、接上資料庫）。請用繁體中文（台灣用語）。</pre></div><div class="rescue"><h4>AI 卡住、停下來不動時：複製這句萬用句回覆它（Claude、Codex 都一樣）</h4><div class="pbox" data-id="A1r0"><div class="tools"><button class="copy" data-for="A1r0">複製萬用句</button><button class="edit" data-for="A1r0">編輯全文</button><button class="reset" data-for="A1r0">還原</button></div><pre id="A1r0">請讀「執行指示.md」和「執行紀錄.md」，從還沒完成的那一步接著做；電腦裡的檔案不用內建瀏覽器打開，用程式檢查就好；需要課堂資料庫的設定就照執行指示.md；做到要我本人操作的地方再停下來。</pre></div><p class="hint">貼了還是不動，就舉手請助教。</p></div></div></section><section class="task" id="A2"><div class="no">任務二</div><div class="body"><h3>自己的 LINE 貼圖</h3><p class="goal">上傳自己的照片，ChatGPT 畫出 8 格 Q 版貼圖；貼圖小幫手切成 LINE 規格、打包 ZIP；再把送審 prompt 貼給 Claude 或 Codex，AI 幫你在 LINE Creators Market 填表、上傳、送審，最後給你一個 QR：手機掃了看得到審核進度，通過後就能下載。主圖等一下任務五還會用到。</p><p class="where"><b>本人操作：</b>本人做：上傳照片、看 ChatGPT 畫得像不像、用貼圖小幫手下載 ZIP、登入 LINE（AI 會停下來叫你）、AI 叫你時把 ZIP 拖到上傳區、看過表格回「送出」、看完同意事項勾「同意」、用手機掃 QR。</p><a class="tool" href="貼圖小幫手.html" target="_blank">打開貼圖小幫手（切圖、去背、打包 ZIP）</a><p class="then">① 在 ChatGPT（網頁或 App）先上傳一張照片，再貼上這段（8 句話可以改）：</p><div class="pbox" data-id="A2a"><div class="tools"><button class="copy" data-for="A2a">複製 prompt</button><button class="edit" data-for="A2a">編輯全文</button><button class="reset" data-for="A2a">還原</button></div><pre id="A2a">請用我上傳的照片，把照片裡的人畫成可愛的 Q 版卡通人物，做成一組 LINE 貼圖：
 - 一張橫式圖片，4 欄 × 2 列，共 8 格；每格一個不同的姿勢和表情，格子之間留足夠空白，角色和文字不要超出自己的格子。
 - 每格角色外圍加一圈白色粗描邊。
 - 背景整張都是純綠色（#00FF00），不要漸層、陰影、格線或邊框。
 - 每格配一句繁體中文短句，字大、清楚，放在角色下方；8 句依序是：<span class="ph" contenteditable="true" spellcheck="false" data-key="8 句話" data-hint="8 句話">收到、謝謝、辛苦了、讚、OK、加油、晚點回家、哈哈</span>
-- 保留照片人物的特徵（髮型、眼鏡、臉型、常穿的衣服），表情要豐富，適合日常聊天。</pre></div></div></section><section class="task" id="A3"><div class="no">任務三</div><div class="body"><h3>主管回報，董事長裁示</h3><p class="goal">看板加一個「回報」頁：同組同學扮演你的主管，掃 QR 回報一件要你決定的事；你在手機看板上裁示，他重新整理就看到。</p><p class="where"><b>本人操作：</b>在 GitHub 貼上新網頁；用手機裁示。扮演主管的同學用自己手機掃 QR 回報。資料表講師已經建好，不用貼 SQL。</p><div class="pbox" data-id="A3a"><div class="tools"><button class="copy" data-for="A3a">複製 prompt</button><button class="edit" data-for="A3a">編輯全文</button><button class="reset" data-for="A3a">還原</button></div><pre id="A3a">接著在同一個看板加上「主管回報、董事長裁示」。先把這段指示附加到「執行指示.md」再開始。
+- 保留照片人物的特徵（髮型、眼鏡、臉型、常穿的衣服），表情要豐富，適合日常聊天。</pre></div><p class="then">② 下載 ZIP 之後：填好黃色欄位，複製這段貼到 Claude 或 Codex 桌面版（AI 幫你送審，最後給你 QR）：</p><div class="pbox" data-id="A2b"><div class="tools"><button class="copy" data-for="A2b">複製 prompt</button><button class="edit" data-for="A2b">編輯全文</button><button class="reset" data-for="A2b">還原</button></div><pre id="A2b">請幫我把做好的 LINE 貼圖送到 LINE Creators Market 審核，最後做一個 QR code，讓我用手機看審核進度。
 
-情境：主管遇到要我決定的事（例如「大客戶要求降價 5%，要不要接？」），用手機回報給我；我在看板上裁示，主管重新整理就看得到。
+我的貼圖：
+- 貼圖名稱（中文）：<span class="ph" contenteditable="true" spellcheck="false" data-key="貼圖名稱" data-hint="例：董事長的日常"></span>
+- 一句說明（中文）：<span class="ph" contenteditable="true" spellcheck="false" data-key="一句說明" data-hint="例：收到、謝謝、辛苦了，一組搞定日常回覆"></span>
+- 版權標示（英文名字）：<span class="ph" contenteditable="true" spellcheck="false" data-key="版權英文名" data-hint="例：David Lin（英文名字或公司英文名）"></span>
+- 貼圖檔案：電腦「下載」資料夾裡最新的 LINE貼圖.zip（檔名可能是 LINE貼圖 (1).zip）
+
+請你做：
+1. 找到 ZIP，用程式確認裡面有 01～08.png、main.png、tab.png 共 10 張；找不到就停下來問我。
+2. 用內建瀏覽器打開 https://creator.line.me/zh-hant/ ，點「個人頁面」。已經登入就直接往下做；出現 LINE 登入畫面就停下來，用「⏸ 請你本人操作：」請我登入，我回「好了」再繼續。不要問我帳號密碼，也不要幫我填。
+3. 點「新增」→「貼圖」，照這樣填，填完按「儲存」再按「OK」：
+   - 貼圖類型「貼圖」（第一個選項，靜態貼圖）。
+   - 英文標題、英文說明：把我的中文名稱和說明翻成英文（標題 40 字內）；再到「新增語言」選 Chinese (Traditional) 按新增，填中文標題和說明。
+   - 版權：我的英文名字。是否使用 AI：「使用AI」。風格種類、角色類別：選最接近的。
+   - 隱私設定「不顯示於LINE STORE／貼圖小舖」；販售地區「所有可販售的地區」；開始販售設定「自動開始販售」（預設是手動，要改）。
+   - LINE貼圖超值方案、特輯企劃（幾個活動共用一個「不參加」）、貼圖拼貼樂、貼圖試傳活動都選「不參加」（灰色不能選的就跳過）；選「這不是LINE Creators Collaboration的貼圖」；是否使用照片選「貼圖中未使用照片」。
+4. 到「貼圖圖片」分頁 → 按「編輯」→ 張數 8 張 →「上傳壓縮檔」上傳 ZIP。你不能操作檔案選擇視窗就不要一直試：打開 ZIP 所在的資料夾，用「⏸ 請你本人操作：」請我把 LINE貼圖.zip 拖到畫面上的「上傳壓縮檔」，我回「好了」再繼續。
+5. 確認 8 張貼圖、主圖、標籤圖都出現；到「販售價格資訊」選最低價，按「儲存」。
+6. 用表格列出每一項填了什麼、畫面上有沒有紅字或警告，然後停下來問我：「確認沒問題請回『送出』」。我回「送出」，你才按頁面上方的「送出申請」。我沒回「送出」就不要按。
+7. 按了「送出申請」會跳出「要求審核」視窗，裡面有「同意事項」：不要幫我勾，用「⏸ 請你本人操作：」請我看完勾「同意」，我回「好了」你再按「OK」（我已經自己按了 OK 也沒關係）。看到狀態是「等待審核」（或「審核中」）再繼續。
+8. 在桌面做一個「我的LINE貼圖.html」（找不到桌面就放在 ZIP 同一個資料夾）：大字寫貼圖名稱和「已送審，等待審核」；正中間一個大 QR code（用 https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js 產生），內容是這組貼圖在 Creators Market 的網址（就是現在瀏覽器的網址，像 https://creator.line.me/my/…/sticker/數字）；下面寫出網址，和一句「手機打開要用 LINE 登入；審核通過後點『購買網址』就能下載」。用內建瀏覽器打開這個檔案，請我用手機掃。
+
+遇到要我本人做的事（登入、驗證碼、同意條款、拖檔案），都停下來用一句話告訴我要做什麼。</pre></div></div></section><section class="task" id="A3"><div class="no">任務三</div><div class="body"><h3>主管回報，董事長裁示</h3><p class="goal">看板加一個「回報」頁：同組同學扮演你的主管，針對你看板上一個紅燈的數字，掃 QR 回報一件要你決定的事；你在手機看板上裁示，他重新整理就看到。再交換角色。</p><p class="where"><b>本人操作：</b>在 GitHub 貼上新網頁；用手機裁示。扮演主管的同學用自己手機掃 QR 回報。資料表講師已經建好，不用貼 SQL。</p><div class="pbox" data-id="A3a"><div class="tools"><button class="copy" data-for="A3a">複製 prompt</button><button class="edit" data-for="A3a">編輯全文</button><button class="reset" data-for="A3a">還原</button></div><pre id="A3a">接著在同一個看板加上「主管回報、董事長裁示」。先把這段指示附加到「執行指示.md」再開始。
+
+情境：主管遇到要我決定的事，用手機回報給我；我在看板上裁示，主管重新整理就看得到。回報的事通常跟看板上亮紅燈的數字有關（例如：接單金額亮紅燈，主管回報「大客戶要求降價 5% 才肯下單，要不要接？」）。
 
 課堂資料庫已經有 issues 資料表（講師建好，不用寫 SQL、不用登入 Supabase）：
 - 欄位：id、board、reporter（回報人）、title（主旨）、what（發生什麼事）、impact（影響多大）、ask（要董事長決定什麼）、due（什麼時候要答案）、status（待裁示／已裁示）、decision（同意／不同意／再談）、decision_note（裁示補充）、decided_at、created_at。
@@ -201,7 +262,7 @@ ul.check{list-style:"☐ ";}
 - 不要刪除任何既有的 repo、檔案或資料。
 - 同一個問題試 2 次還不行，就停下來說明狀況和建議，不要一直重試。
 
-完成後列出：主管回報網址、目前版本號，以及測試步驟（同學掃 QR 回報 → 我在看板裁示 → 同學重新整理看到裁示）。</pre></div><div class="rescue"><h4>AI 卡住、停下來不動時：複製這句萬用句回覆它（Claude、Codex 都一樣）</h4><div class="pbox" data-id="A3r0"><div class="tools"><button class="copy" data-for="A3r0">複製萬用句</button><button class="edit" data-for="A3r0">編輯全文</button><button class="reset" data-for="A3r0">還原</button></div><pre id="A3r0">請讀「執行指示.md」和「執行紀錄.md」，從還沒完成的那一步接著做；電腦裡的檔案不用內建瀏覽器打開，用程式檢查就好；需要課堂資料庫的設定就照執行指示.md；做到要我本人操作的地方再停下來。</pre></div><p class="hint">貼了還是不動，就舉手請助教。</p></div></div></section><section class="task" id="A4"><div class="no">任務四</div><div class="body"><h3>手機開著，邊說邊改</h3><p class="goal">手機立在桌上、看板開著；你跟 AI 說要改什麼，約 1～2 分鐘後手機自己換成新版。</p><p class="where"><b>本人操作：</b>說要改什麼、在 GitHub 貼上新網頁；看手機有沒有照你的意思改。</p><p class="then">點一個例子，填進下面的黃色欄位：</p><div class="ex"><button type="button" class="exb">紅燈的卡片排最上面，整張變成淡紅色</button><button type="button" class="exb">每張卡片加上「本週平均」</button><button type="button" class="exb">數字再大一倍，老花眼也看得清楚</button><button type="button" class="exb">換成我們公司的顏色：深綠色</button><button type="button" class="exb">打開看板先跳出今天的紅燈有哪些</button><button type="button" class="exb">多一個數字「應收帳款逾期金額」，超過 50 萬紅燈</button></div><p class="then">把【你想改什麼】換成你的話（可以參考下面的例子），每改一次貼一次：</p><div class="pbox" data-id="A4a"><div class="tools"><button class="copy" data-for="A4a">複製 prompt</button><button class="edit" data-for="A4a">編輯全文</button><button class="reset" data-for="A4a">還原</button></div><pre id="A4a">我想把看板改成這樣：<span class="ph" contenteditable="true" spellcheck="false" data-key="你想改什麼" data-hint="你想改什麼">紅燈的卡片排最上面，整張變成淡紅色</span>
+完成後列出：主管回報網址、目前版本號，以及測試步驟（同學掃 QR 回報 → 我在看板裁示 → 同學重新整理看到裁示）。</pre></div><div class="rescue"><h4>AI 卡住、停下來不動時：複製這句萬用句回覆它（Claude、Codex 都一樣）</h4><div class="pbox" data-id="A3r0"><div class="tools"><button class="copy" data-for="A3r0">複製萬用句</button><button class="edit" data-for="A3r0">編輯全文</button><button class="reset" data-for="A3r0">還原</button></div><pre id="A3r0">請讀「執行指示.md」和「執行紀錄.md」，從還沒完成的那一步接著做；電腦裡的檔案不用內建瀏覽器打開，用程式檢查就好；需要課堂資料庫的設定就照執行指示.md；做到要我本人操作的地方再停下來。</pre></div><p class="hint">貼了還是不動，就舉手請助教。</p></div></div></section><section class="task" id="A4"><div class="no">任務四</div><div class="body"><h3>手機開著，邊說邊改</h3><p class="goal">手機立在桌上、看板開著；你跟 AI 說要改什麼，約 1～2 分鐘後手機自己換成新版。</p><p class="where"><b>本人操作：</b>說要改什麼、在 GitHub 貼上新網頁；看手機有沒有照你的意思改。</p><p class="then">點一個例子，填進下面的黃色欄位：</p><div class="ex"><button type="button" class="exb">紅燈的卡片排最上面，整張變成淡紅色</button><button type="button" class="exb">每張卡片下方寫「負責人」，紅燈時顯示「請打給他」</button><button type="button" class="exb">每張卡片加上「本週平均」</button><button type="button" class="exb">數字再大一倍，老花眼也看得清楚</button><button type="button" class="exb">換成我們公司的顏色：深綠色</button><button type="button" class="exb">多一個數字「應收帳款逾期金額」，超過 50 萬紅燈</button></div><p class="then">把【你想改什麼】換成你的話（可以參考下面的例子），每改一次貼一次：</p><div class="pbox" data-id="A4a"><div class="tools"><button class="copy" data-for="A4a">複製 prompt</button><button class="edit" data-for="A4a">編輯全文</button><button class="reset" data-for="A4a">還原</button></div><pre id="A4a">我想把看板改成這樣：<span class="ph" contenteditable="true" spellcheck="false" data-key="你想改什麼" data-hint="你想改什麼">紅燈的卡片排最上面，整張變成淡紅色</span>
 
 請只改我說的地方，其他功能不要動；APP_VERSION 加 1。要多一個數字，就加在設定區（id 接著用 m4），不用改資料庫。改好後用程式檢查沒有錯誤，再前往 https://github.com/帳號/repo/edit/main/index.html，用「⏸ 請你本人操作：」請我貼上新的 index.html，等我回覆「好了」再按 Commit changes；約 1～2 分鐘後在內建瀏覽器打開看板網址，確認版本號已經加 1。
 完成後用三行告訴我：改了什麼、現在是第幾版、手機大約幾點會自動換成新版。</pre></div><div class="rescue"><h4>AI 卡住、停下來不動時：複製這句萬用句回覆它（Claude、Codex 都一樣）</h4><div class="pbox" data-id="A4r0"><div class="tools"><button class="copy" data-for="A4r0">複製萬用句</button><button class="edit" data-for="A4r0">編輯全文</button><button class="reset" data-for="A4r0">還原</button></div><pre id="A4r0">請讀「執行指示.md」和「執行紀錄.md」，從還沒完成的那一步接著做；電腦裡的檔案不用內建瀏覽器打開，用程式檢查就好；需要課堂資料庫的設定就照執行指示.md；做到要我本人操作的地方再停下來。</pre></div><p class="hint">貼了還是不動，就舉手請助教。</p></div></div></section><section class="task" id="A5"><div class="no">任務五</div><div class="body"><h3>卡通的自己開口說話</h3><p class="goal">在 Google Flow 用貼圖主圖建立「角色」並選語音，貼上場景 prompt，生成一支 8 秒、會說話的直式短片，傳到 LINE 給家人。</p><p class="where"><b>本人操作：</b>全部本人做：登入 Flow、上傳圖片、選語音、貼 prompt、按生成、下載、傳 LINE。</p><p class="then">四個場景挑一個，只要改那一句台詞（8 秒說得完，約 15 個字以內）：</p><div class="pbox" data-id="A5a"><div class="tools"><button class="copy" data-for="A5a">複製 prompt</button><button class="edit" data-for="A5a">編輯全文</button><button class="reset" data-for="A5a">還原</button></div><pre id="A5a">The character sits at a tidy office desk in the early evening. A warm desk lamp is on, and city lights glow through the window behind. It waves one hand. The character looks into the camera, smiles warmly and says: &quot;<span class="ph" contenteditable="true" spellcheck="false" data-key="辦公室台詞" data-hint="辦公室台詞">今天會晚一點回家，你們先吃飯喔！</span>&quot;
@@ -244,8 +305,19 @@ Speaking Chinese with a Taiwanese accent.</pre></div></div></section>
     var t=b.textContent; put('你想改什麼',t);
     phs.forEach(function(o){ if(o.dataset.key==='你想改什麼') o.textContent=t; });
   }); });
+  var IND=[["貿易｜出口接單", "應收帳款逾期 60 天以上金額（萬元），目標 0，超過 100 紅燈", "45 天以上沒下單的主力客戶（家），目標 0，超過 2 紅燈", "延誤中的訂單（筆），目標 0，超過 3 紅燈"], ["貿易｜進口內銷、代理", "180 天沒動的庫存金額（萬元），目標 50，超過 150 紅燈", "本月新接單金額（萬元），目標 800，低於 500 紅燈", "主力品項缺貨數（項），目標 0，超過 3 紅燈"], ["包租代管、修繕", "本月租金未收戶數（戶），目標 0，超過 5 紅燈", "空置 30 天以上的物件（間），目標 0，超過 3 紅燈", "7 天還沒結案的修繕工單（件），目標 0，超過 5 紅燈"], ["製造（自有工廠）", "毛利率（%），目標 25，低於 18 紅燈", "本月新訂單金額（萬元），目標 1500，低於 1000 紅燈", "產品良率（%），目標 98，低於 95 紅燈"]];
+  document.querySelectorAll('.indb').forEach(function(b){ b.addEventListener('click',function(){
+    var r=IND[+b.dataset.i], ks=['產業','數字一','數字二','數字三'];
+    if(['數字一','數字二','數字三'].some(function(k){var v=get(k);return v&&v.trim();}) && !confirm('要用「'+r[0]+'」的範例取代你已經填的數字嗎？')) return;
+    ks.forEach(function(k,j){ put(k,r[j]); phs.forEach(function(o){ if(o.dataset.key===k) o.textContent=r[j]; }); });
+    document.getElementById('mine').scrollIntoView({behavior:'smooth',block:'center'});
+  }); });
   document.querySelectorAll('.copy').forEach(function(b){ b.addEventListener('click',function(){
     var box=boxOf(b), t=current(box);
+    if(box.dataset.id==='A1a'){
+      var miss=['公司名稱','英文名稱','數字一','數字二','數字三'].filter(function(k){ var v=get(k); return !v || !v.trim(); });
+      if(miss.length){ alert('請先在「討論 1」填好：'+miss.join('、')+'。看板要用你自己的 3 個數字。'); var m=document.getElementById('mine'); m.scrollIntoView({behavior:'smooth',block:'center'}); m.classList.add('need'); setTimeout(function(){m.classList.remove('need')},2500); return; }
+    }
     if(/【[^】]*】/.test(t) && !confirm('還有黃色欄位沒填，仍要複製嗎？')) return;
     function fallback(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
       try{ document.execCommand('copy') ? flash(b,'已複製 ✓') : flash(b,'請手動複製'); }catch(e){ flash(b,'請手動複製'); } ta.remove(); }

@@ -86,3 +86,57 @@
   });
   document.addEventListener('mousedown', (e) => { const s = act(); if (s && e.target.closest && e.target.closest('.pic')) stopTour(s); });
 })();
+
+/* 2026-12-05 討論 1：產業對照切換、「你的 3 個數字 → 你的看板」即時預覽。
+   這兩頁的點擊與打字不翻頁（deck.js 的鍵盤、點擊翻頁在這裡擋掉）。 */
+(function () {
+  // 2026-12-05：本機 file:// 開簡報時 YouTube 嵌入會顯示「影片播放器設定錯誤」→ 改成封面＋點了在 YouTube 開
+  if (location.protocol === 'file:') document.querySelectorAll('.video[data-yt]').forEach((v) => {
+    const id = v.dataset.yt;
+    v.innerHTML = `<a class="ytfb" href="https://youtu.be/${id}" target="_blank" rel="noopener" data-d2stop>` +
+      `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""><span>▶ 在 YouTube 播放</span>` +
+      `<small>本機開簡報不能內嵌影片；從網站開簡報會直接在這裡播</small></a>`;
+  });
+  document.querySelectorAll('[data-d2stop]').forEach((el) => {
+    el.addEventListener('click', (e) => e.stopPropagation());
+    el.addEventListener('keydown', (e) => e.stopPropagation());
+  });
+  document.querySelectorAll('.d2ind').forEach((box) => {
+    box.querySelectorAll('.d2tab').forEach((b) => b.addEventListener('click', () => {
+      box.querySelectorAll('.d2tab,.d2pane').forEach((x) => x.classList.toggle('on', x.dataset.i === b.dataset.i));
+    }));
+  });
+  const DAY = Math.floor(Date.now() / 864e5);
+  function parse(line, i) {
+    line = (line || '').trim();
+    const name = (line.split(/[，,（(]/)[0] || '').trim() || '（數字）';
+    const unit = ((line.match(/[（(]([^）)]*)[）)]/) || [])[1] || '').trim();
+    const t = line.match(/目標\s*([\d.]+)/), r = line.match(/(低於|少於|小於|不到|超過|高於|大於|多於)\s*([\d.]+)/);
+    if (!t || !r) return { name, unit, bad: true };
+    const T = +t[1], R = +r[2], hb = /低於|少於|小於|不到/.test(r[1]);
+    const f = 0.55 + 0.75 * Math.sin(DAY * 1.7 + i * 2.1);
+    let v = hb ? T - (T - R) * f : T + (R - T) * f;
+    const cnt = /^(家|筆|件|戶|間|項|人|櫃|張|台|個|次|天)$/.test(unit);  // 計數單位不顯示小數
+    v = (cnt || Math.abs(v) >= 100) ? Math.round(v) : Math.round(v * 10) / 10;
+    const lamp = hb ? (v < R ? 'r' : v >= T ? 'g' : 'y') : (v > R ? 'r' : v <= T ? 'g' : 'y');
+    return { name, unit, T, R, hb, v, lamp };
+  }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.querySelectorAll('.d2mine').forEach((box) => {
+    const ins = [...box.querySelectorAll('input')];
+    function paint() {
+      box.querySelector('.co').textContent = ins[0].value.trim() || '你的公司';
+      let reds = 0;
+      box.querySelector('.mcards').innerHTML = ins.slice(1).map((inp, i) => {
+        const m = parse(inp.value, i);
+        if (m.bad) return `<div class="mcd bad"><b>${esc(m.name)}</b><div class="v">還缺：目標 X，低於／超過 Y 紅燈</div></div>`;
+        if (m.lamp === 'r') reds++;
+        return `<div class="mcd ${m.lamp}"><b>${esc(m.name)}</b><i class="lamp ${m.lamp}"></i><div class="v">${m.v}<small>${esc(m.unit)}</small></div>`
+          + `<div class="g2">目標 ${m.T}｜${m.hb ? '低於' : '超過'} ${m.R} 紅燈</div></div>`;
+      }).join('');
+      box.querySelector('.sum').textContent = reds ? `今天有 ${reds} 個紅燈` : '今天沒有紅燈';
+    }
+    ins.forEach((x) => x.addEventListener('input', paint));
+    paint();
+  });
+})();

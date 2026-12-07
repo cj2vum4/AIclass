@@ -131,3 +131,145 @@
 .d2stk .zip{white-space:nowrap;font:800 28px var(--font);color:#fff;background:linear-gradient(180deg,#f0b400,#c98f00);border-radius:16px;padding:12px 20px;opacity:0;transform:translateY(20px) rotate(-3deg);transition:all .5s cubic-bezier(.3,1.5,.5,1)}
 .d2stk .zip small{display:block;font-size:15px;font-weight:600;opacity:.9}
 .d2stk .zip.on{opacity:1;transform:none}
+
+/* 2026-12-05 討論 1：產業對照、你的看板預覽、回顧第一天 */
+.d2tabs{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 22px}
+.d2tab{font:700 28px var(--font);padding:12px 22px;border-radius:40px;border:2px solid #c9ced6;background:#fff;color:#1d2733;cursor:pointer}
+.d2tab.on{background:#1f3a5f;border-color:#1f3a5f;color:#fff}
+.d2pane{display:none}.d2pane.on{display:block;animation:d2fade .35s}
+@keyframes d2fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.d2ncs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.d2nc{background:#fff;border:2px solid #d9dde2;border-radius:18px;padding:22px 24px;box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.d2nc .f{font:800 30px var(--font);color:#55606e}
+.d2nc .l{font:800 34px/1.4 var(--font);margin:12px 0 14px;color:#1d2733}
+.d2nc .w{font-size:26px;line-height:1.5;color:#55606e}
+.d2nc .wg{font-size:25px;margin-top:12px;padding-top:12px;border-top:1px dashed #c9ced6}
+.d2pane .also{font-size:27px;color:#55606e;margin-top:22px}
+.d2mine{display:flex;gap:56px;align-items:flex-start;margin-top:6px}
+.d2mine .frm{flex:1}
+.d2mine .tip{font-size:26px;color:#55606e;margin:0 0 14px}
+.d2mine label{display:flex;align-items:center;gap:16px;margin:12px 0}
+.d2mine label span{flex:0 0 170px;font:800 28px var(--font)}
+.d2mine input{flex:1;font:600 28px var(--font);padding:12px 16px;border:2px solid #e0b400;background:#fff9d6;border-radius:12px;color:#1d1d1d;min-width:0}
+.d2mine input:focus{outline:none;background:#fff3a8;box-shadow:0 0 0 3px #e0b40066}
+.d2mine .fmt{font-size:24px;color:#55606e;margin:8px 0 22px}
+.d2path{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.d2path span{background:#eef2f7;border-radius:14px;padding:12px 14px;font:700 23px/1.35 var(--font);text-align:center}
+.d2path span:first-child{background:#fff3a8}
+.d2path i{font-style:normal;font-size:28px;color:#8a919b}
+.d2phone.mid .sum{margin:12px 12px 0;font:800 19px var(--font);color:#1d2733}
+.mcards{margin:10px 12px;display:flex;flex-direction:column;gap:10px}
+.mcd{position:relative;background:#fff;border:2px solid #d9dde2;border-radius:14px;padding:10px 14px}
+.mcd.r{border-color:#f3a6ad;background:#fff4f5}
+.mcd b{display:block;font-size:16px;color:#55606e;padding-right:26px;line-height:1.3}
+.mcd .v{font:800 38px var(--num)}.mcd .v small{font-size:16px;font-weight:600;margin-left:4px;color:#55606e}
+.mcd .g2{font-size:14px;color:#8a919b}
+.mcd .lamp{position:absolute;right:12px;top:12px;width:18px;height:18px}
+.mcd.bad .v{font-size:18px;color:#e3162b}
+.d2strip{display:flex;align-items:flex-start;gap:14px;margin-top:10px}
+.d2strip figure{margin:0;flex:1;text-align:center}
+.d2strip .pf{height:400px;display:flex;align-items:center;justify-content:center;background:#f3f5f8;border-radius:16px;overflow:hidden;border:1px solid #d9dde2}
+.d2strip img{max-width:100%;max-height:400px;object-fit:contain}
+.d2strip figcaption{font:700 25px/1.4 var(--font);margin-top:12px}
+.d2strip figcaption small{display:block;font-weight:500;font-size:21px;color:#55606e}
+.d2strip .ar{align-self:center;font-size:40px;color:#8a919b;margin-top:-60px}
+.flip .today{font-size:22px;line-height:1.45;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.5)}
+
+/* 2026-12-05 第二版：純文字頁重新排版（tx）。卡片填滿畫面高度、深色大字，不靠 deck.js 的自動縮放。 */
+.slide.tx>h2{margin-bottom:6px}
+.tx .lead{font-size:36px;line-height:1.45;color:var(--ink-2);margin:0 0 6px;max-width:1640px}
+.tx .lead b{color:var(--ink)}
+.tx .txb{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:22px 0 8px}
+.tx .txg{display:grid;gap:30px;align-items:stretch}
+.tx .txg.c2{grid-template-columns:1fr 1fr}.tx .txg.c3{grid-template-columns:repeat(3,1fr)}.tx .txg.c4{grid-template-columns:repeat(4,1fr)}
+.tx .txg.arrow{grid-template-columns:1fr 70px 1fr}
+.tx .txg.f3{grid-template-columns:1fr 64px 1fr 64px 1fr}
+.tx .txg.f4{grid-template-columns:1fr 56px 1fr 56px 1fr 56px 1fr}
+.tx .txg.f5{grid-template-columns:1fr 44px 1fr 44px 1fr 44px 1fr 44px 1fr}
+.tx .txg>.ar{align-self:center;text-align:center;font:700 54px var(--num);color:#9aa3b2}
+.tx .tc{position:relative;background:#fff;border-radius:28px;border:1px solid var(--line);box-shadow:0 18px 40px -26px rgba(20,24,32,.3);padding:42px 42px 38px;overflow:hidden;display:flex;flex-direction:column}
+.tx .tc::before{content:"";position:absolute;left:0;top:0;right:0;height:8px;background:var(--hue)}
+.tx .tc.red{background:var(--red-soft);border-color:rgba(227,22,43,.35)}.tx .tc.red::before{background:var(--red)}
+.tx .tc.dim{background:#f6f7f9;box-shadow:none}.tx .tc.dim::before{background:#c4cad3}
+.tx .tc .ti{width:92px;height:92px;flex:0 0 auto;border-radius:26px;background:#eef3fb;display:grid;place-items:center;font:700 52px/1 var(--num);color:var(--hue-ink);margin-bottom:24px}
+.tx .tc.red .ti{background:#ffe0e3;color:var(--red)}
+.tx .tc h3{font-size:46px;font-weight:800;line-height:1.25;margin:0 0 14px;color:var(--ink)}
+.tx .tc.red h3{color:#b40f20}
+.tx .tc p{font-size:34px;line-height:1.55;margin:0;color:var(--ink-2)}
+.tx .tc p b{color:var(--ink)}
+.tx .tc ul{list-style:none;margin:0;padding:0}
+.tx .tc li{position:relative;font-size:34px;line-height:1.45;color:var(--ink-2);padding:0 0 0 34px;margin:0 0 14px}
+.tx .tc li::before{content:"";position:absolute;left:4px;top:.55em;width:14px;height:14px;border-radius:50%;background:var(--hue)}
+.tx .tc.red li::before{background:var(--red)}
+.tx .tc li b{font-family:var(--num);font-size:40px;color:var(--ink)}
+.tx .c4 .tc{padding:36px 32px 32px}.tx .c4 .tc h3{font-size:40px}.tx .c4 .tc p{font-size:31px}
+.tx .f4 .tc,.tx .f5 .tc{padding:30px 26px;text-align:center;align-items:center}
+.tx .f4 .tc h3,.tx .f5 .tc h3{font-size:36px;margin-bottom:8px}.tx .f4 .tc p,.tx .f5 .tc p{font-size:27px;line-height:1.45}
+.tx .f4 .tc .ti,.tx .f5 .tc .ti{margin-bottom:16px}
+.tx .f3 .tc{text-align:center;align-items:center}
+.tx .txg.sm .tc{padding:30px 34px}.tx .txg.sm .tc h3{font-size:38px;margin-bottom:8px}.tx .txg.sm .tc p{font-size:29px}
+.tx .txfoot{background:#fff3a8;border-left:12px solid #e0b400;border-radius:16px;padding:22px 34px;font-size:35px;line-height:1.5;color:#1d1d1d}
+.tx .txfoot.plain{background:none;border:0;padding:0;text-align:center;font-size:40px;color:var(--ink-2)}
+.tx .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.tx .stat{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 30px;display:flex;align-items:baseline;gap:20px}
+.tx .stat b{font:700 84px/1 var(--num);color:var(--red)}.tx .stat span{font-size:31px;color:var(--ink-2);line-height:1.35}
+.tx table.cmp{font-size:33px}.tx table.cmp td:first-child{font-weight:800;color:var(--ink);white-space:nowrap}
+.tx .sched{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.tx .sched .tc{padding:30px 34px}
+.tx .sched h3{font-size:38px;margin:0 0 10px}
+.tx .sched .r{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
+.tx .sched .r .t{font:700 28px var(--num);color:var(--muted)}
+.tx .sched .r .u{font-size:30px;font-weight:700;color:var(--ink)}
+.tx .sched .r .u small{display:block;font-size:24px;font-weight:500;color:var(--muted);margin-top:2px}
+.tx .sched .r.hi{background:#fff3a8;margin:0 -14px;padding:11px 14px;border-radius:12px;border-top-color:transparent}
+.tx .sched .r.br .u{color:var(--muted);font-weight:500}
+.tx .rows{display:flex;flex-direction:column;gap:18px}
+.tx .rw{display:grid;grid-template-columns:300px 60px 1fr;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 30px}
+.tx .rw .bad{font-size:34px;color:#8a919b;text-decoration:line-through;text-decoration-color:rgba(227,22,43,.6)}
+.tx .rw .ar{font:700 40px var(--num);color:#9aa3b2;text-align:center}
+.tx .rw .good{font-size:34px;font-weight:800;color:var(--ink);line-height:1.35}
+.tx .rw .good small{display:block;font-size:26px;font-weight:500;color:var(--muted);margin-top:4px}
+.tx .whyl{list-style:none;margin:0;padding:0;counter-reset:w}
+.tx .whyl li{counter-increment:w;position:relative;padding:0 0 0 84px;margin:0 0 30px;font-size:38px;line-height:1.45;color:var(--ink-2)}
+.tx .whyl li::before{content:counter(w);position:absolute;left:0;top:-2px;width:60px;height:60px;border-radius:18px;background:var(--hue-ink);color:#fff;font:700 32px/60px var(--num);text-align:center}
+.tx .qrph{width:360px;height:360px;border:6px dashed #c4cad3;border-radius:28px;display:grid;place-items:center;text-align:center;font-size:30px;color:#8a919b;background:#fff}
+/* 講師示範影片：本機 file:// 開簡報時 YouTube 不能嵌入，改成點了開 YouTube */
+.ytfb{display:block;position:relative;width:100%;height:100%;background:#000;border-radius:20px;overflow:hidden;text-decoration:none}
+.ytfb img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.ytfb span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--red);color:#fff;font:800 46px var(--font);padding:24px 48px;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.ytfb small{position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#fff;font-size:26px;text-shadow:0 2px 8px #000}
+.tx .txg.sm .tc .ti{width:72px;height:72px;font-size:40px;border-radius:20px;margin-bottom:16px}
+.tx .lead a{color:var(--hue-ink);font-weight:700}
+.tx .lead small{font-size:27px;color:var(--muted)}
+/* 內容少的頁：字放大、卡片拉高（只有一組卡片時） */
+.tx .txb{justify-content:safe center}
+.tx .txb>.txg.c3:only-child .tc,.tx .txb>.txg.arrow:only-child .tc{padding:56px 52px 52px;min-height:470px}
+.tx .txb>.txg.c3:only-child .tc .ti,.tx .txb>.txg.arrow:only-child .tc .ti,.tx .txb>.txg.c4:only-child .tc .ti{width:112px;height:112px;font-size:62px;border-radius:30px;margin-bottom:30px}
+.tx .txb>.txg.c3:only-child .tc h3,.tx .txb>.txg.arrow:only-child .tc h3{font-size:54px;margin-bottom:20px}
+.tx .txb>.txg.c3:only-child .tc p,.tx .txb>.txg.arrow:only-child .tc p{font-size:38px}
+.tx .txb>.txg.c3.sm:only-child .tc{min-height:0;padding:40px 40px}
+.tx .txb>.txg.c3.sm:only-child .tc .ti{width:80px;height:80px;font-size:44px;margin-bottom:18px}
+.tx .txb>.txg.c3.sm:only-child .tc h3{font-size:42px;margin:0}
+.tx .txb>.txg.c4:only-child .tc{min-height:480px;padding:48px 36px}
+.tx .txb>.txg.c4:only-child .tc h3{font-size:48px}.tx .txb>.txg.c4:only-child .tc p{font-size:38px}
+.tx .txb>.txg.c2:only-child .tc{padding:40px 44px}
+.tx .txb>.txg.c2:only-child .tc .ti{width:84px;height:84px;font-size:48px}
+.tx .txb>.txg.c2:only-child .tc h3{font-size:46px}.tx .txb>.txg.c2:only-child .tc p{font-size:35px}
+.tx .txb>.txg.f5:only-child .tc{min-height:470px;padding:44px 22px}
+.tx .txb>.txg.f5:only-child .tc .ti,.tx .txb>.txg.f4:only-child .tc .ti{width:108px;height:108px;font-size:60px;margin-bottom:26px}
+.tx .txb>.txg.f5:only-child .tc h3{font-size:42px}.tx .txb>.txg.f5:only-child .tc p{font-size:31px}
+.tx .txb>.txg.f4:only-child .tc{min-height:430px;padding:44px 26px}
+.tx .txb>.txg.f4:only-child .tc h3{font-size:44px}.tx .txb>.txg.f4:only-child .tc p{font-size:33px}
+.tx .f3 .tc p{font-size:30px}
+.tx table.cmp{font-size:36px}.tx table.cmp th{font-size:30px;padding:22px 30px}.tx table.cmp td{padding:24px 30px}
+.tx .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.tx .stat b{font-size:74px}
+.tx .rw{padding:30px 36px;grid-template-columns:320px 60px 1fr}
+.tx .rw .bad{font-size:36px;color:#5a6271}.tx .rw .bad::before{content:"✖ ";color:var(--red);font-weight:800}
+.tx .rw .good{font-size:38px}.tx .rw .good::before{content:"✔ ";color:var(--ok)}.tx .rw .good small{font-size:28px;margin-left:46px}
+.tx .whyl li{font-size:42px;margin-bottom:36px}
+.tx .qrph{width:400px;height:400px}
+.tx .stats{display:flex;gap:30px}.tx .stat{flex:1 1 0;min-width:0}.tx .stat b{font-size:68px;flex:0 0 auto}.tx .stat span{font-size:29px}
+.tx table.cmp{font-size:31px}.tx table.cmp td{padding:20px 28px}
+.tx .txb>.txg.c3.sm:only-child .tc h3{font-size:38px}
+.tx .txb>.txg.f4:only-child .tc h3{font-size:40px}
+.tx .txb>.txg.c3:only-child .tc,.tx .txb>.txg.arrow:only-child .tc{min-height:440px;padding:50px 46px 46px}
