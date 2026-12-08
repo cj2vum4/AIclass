@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>經營看板</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#1b2330;--muted:#6a7380;--line:#e2e6ec;--brand:#1f3a5f;--red:#d93a3a;--yellow:#e8a317;--green:#22a06b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:10px}
+header h1{font-size:20px;margin:0;flex:1;line-height:1.3}
+header small{display:block;font-size:12px;opacity:.75;font-weight:400}
+header button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 10px;font-size:14px}
+.mode{display:flex;gap:10px;align-items:center;padding:9px 14px;font-size:14px;line-height:1.4}
+.mode b{font-size:15px}
+.mode i{font-style:normal;font-size:22px}
+.mode.local{background:#e9ecf1;color:#39424f}
+.mode.web{background:#fff3cd;color:#6b4e00}
+.mode.cloud{background:#dff5e9;color:#145c3b}
+main{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+.summary{border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:20px;font-weight:700;background:#fff;border-left:8px solid var(--green)}
+.summary.bad{border-left-color:var(--red)}
+.summary .sub{font-size:13px;color:var(--muted);font-weight:400;margin-top:4px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border-top:6px solid var(--green)}
+.card.red{border-top-color:var(--red)} .card.yellow{border-top-color:var(--yellow)}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--muted)}
+.lamp{font-size:14px;font-weight:700;border-radius:99px;padding:3px 10px;color:#fff;background:var(--green)}
+.red .lamp{background:var(--red)} .yellow .lamp{background:var(--yellow)}
+.val{font-size:46px;font-weight:800;line-height:1.1;margin:6px 0 2px}
+.val small{font-size:18px;color:var(--muted);font-weight:600;margin-left:4px}
+.meta{font-size:14px;color:var(--muted)}
+.meta.who{color:var(--ink);font-weight:700}
+svg.spark{width:100%;height:54px;margin-top:8px;display:block}
+h2{font-size:18px;margin:20px 4px 10px}
+.issue{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;border-left:6px solid var(--yellow)}
+.issue.done{border-left-color:var(--green)}
+.issue h3{margin:0 0 4px;font-size:17px}
+.issue p{margin:3px 0;font-size:15px;line-height:1.5}
+.issue .who{font-size:13px;color:var(--muted)}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btns button{flex:1;min-width:90px;border:0;border-radius:10px;padding:12px 6px;font-size:16px;font-weight:700;color:#fff}
+.b-yes{background:var(--green)} .b-no{background:var(--red)} .b-talk{background:#5b6b80}
+form{background:#fff;border-radius:16px;padding:16px}
+label{display:block;font-size:15px;font-weight:700;margin:12px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+textarea{min-height:76px}
+.primary{width:100%;margin-top:16px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:19px;font-weight:700;padding:14px}
+.note{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1b2330;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:20;display:none;max-width:90vw}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:30}
+.modal .box{background:#fff;border-radius:18px;padding:18px;width:min(92vw,360px);text-align:center}
+.modal .box img{width:100%;image-rendering:pixelated}
+.modal .tabs{display:flex;gap:6px;margin-bottom:10px}
+.modal .tabs button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-size:15px}
+.modal .tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.url{font-size:12px;color:var(--muted);word-break:break-all;margin-top:6px}
+.qrhint{font-size:14px;line-height:1.5;border-radius:10px;padding:8px 10px;margin-top:8px;text-align:left}
+nav.tabbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav.tabbar a{flex:1;text-align:center;padding:10px 0 8px;font-size:13px;color:var(--muted);text-decoration:none}
+nav.tabbar a b{display:block;font-size:20px}
+nav.tabbar a.on{color:var(--brand);font-weight:700}
+.badge{display:inline-block;background:var(--red);color:#fff;border-radius:99px;font-size:12px;padding:0 7px;margin-left:4px;vertical-align:2px}
+</style>
+</head>
+<body>
+<header><h1 id="title">經營看板<small id="updated">讀取中⋯</small></h1><button id="qrBtn" type="button">QR</button></header>
+<div id="mode" class="mode"></div>
+<main id="app"></main>
+<nav class="tabbar" id="tabbar"></nav>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box"><div class="tabs" id="qrTabs"></div><img id="qrImg" alt="QR Code"><div class="url" id="qrUrl"></div><div class="qrhint" id="qrHint"></div>
+<button class="primary" type="button" onclick="closeQR()">關閉</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script>
+/* ===== 設定：只改這一段 ===== */
+const CONFIG = {
+  company: "青禾食品",
+  board: "qinghe-board-sp01",                      // 看板代號：英文名稱＋4 碼，全班不重複；雲端資料庫用它分開每個人的資料
+  reports: true,                    // 任務三：主管回報、董事長裁示
+  metrics: [                               // 3 個數字：better 是 "high"（越高越好）或 "low"（越低越好）；red 是紅燈線
+    { id: "m1", name: "今日出貨達成率", unit: "%", target: 100, red: 90, better: "high" },
+    { id: "m2", name: "準時出貨率", unit: "%", target: 95, red: 90, better: "high" },
+    { id: "m3", name: "產品良率", unit: "%", target: 98, red: 96, better: "high" }
+  ]
+};
+const APP_VERSION = "2";         // 每次修改加 1；手機 30 秒內會自動換成新版
+/* ============================ */
+// 雲端資料庫的網址與 Publishable key 不寫在這裡，寫在同一個資料夾的 config.json（階段三才放上 GitHub）。
+
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const VIEW = params.get("view") || "home";
+const pad = n => String(n).padStart(2, "0");
+const dayStr = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const today = () => dayStr(new Date());
+const daysAgo = n => dayStr(new Date(Date.now() - n * 864e5));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = v => (Math.round(Number(v) * 10) / 10).toLocaleString("zh-TW");
+const hhmm = t => new Date(t).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" });
+let CLOUD = null, CFG_TEXT = "", MODE = "local", READINGS = [], ISSUES = [];
+// file: 是電腦裡的檔案；data: 是 AI App 內建瀏覽器的快照：都算本機模式
+const LOCAL_ONLY = location.protocol === "file:" || location.protocol === "data:";
+// localStorage 不能用（例如快照）時，改存在記憶體，畫面不會出錯
+let MEM = {};
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return MEM[k] ?? null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { MEM[k] = v; } }
+};
+
+/* ---------- 三種模式 ---------- */
+const MODES = {
+  local: { icon: "💻", title: "本機檔案", text: "只在這台電腦。別人、你的手機都打不開。" },
+  web:   { icon: "🌐", title: "已放上網", text: "大家都打得開；但回報的數字只存在「那一支手機」，別人看不到。" },
+  cloud: { icon: "🔄", title: "已接雲端資料庫", text: "大家的回報都存進同一個資料庫，10 秒內同步。" }
+};
+async function loadConfig() {
+  if (LOCAL_ONLY) return "local";
+  try {
+    const r = await fetch("config.json?t=" + Date.now(), { cache: "no-store" });
+    CFG_TEXT = r.ok ? await r.text() : "";
+    const c = CFG_TEXT ? JSON.parse(CFG_TEXT) : null;
+    if (c && /^https:\/\/.+/.test(c.supabaseUrl || "") && c.supabaseKey) { CLOUD = c; return "cloud"; }
+  } catch (e) { CFG_TEXT = ""; }
+  return "web";
+}
+
+/* ---------- 資料：雲端（Supabase REST）或這台裝置（localStorage） ---------- */
+function headers(extra) {
+  const h = Object.assign({ apikey: CLOUD.supabaseKey, "Content-Type": "application/json" }, extra || {});
+  if (CLOUD.supabaseKey.startsWith("eyJ")) h.Authorization = "Bearer " + CLOUD.supabaseKey; // 舊版 anon key
+  return h;
+}
+async function api(path, opt) {
+  const r = await fetch(CLOUD.supabaseUrl.replace(/\/$/, "") + "/rest/v1/" + path, Object.assign({ cache: "no-store", headers: headers() }, opt));
+  if (!r.ok) throw new Error(r.status + " " + (await r.text()).slice(0, 160));
+  const t = await r.text(); return t ? JSON.parse(t) : null;
+}
+const LKEY = "board:" + CONFIG.board;
+const local = () => { try { return JSON.parse(store.get(LKEY)) || { readings: [], issues: [], seq: 1 }; } catch (e) { return { readings: [], issues: [], seq: 1 }; } };
+const saveLocal = db => store.set(LKEY, JSON.stringify(db));
+const B = encodeURIComponent(CONFIG.board);
+
+async function load() {
+  const since = daysAgo(13);
+  if (MODE === "cloud") {
+    READINGS = await api(`readings?select=metric,value,reporter,day,created_at&board=eq.${B}&day=gte.${since}&order=created_at`);
+    ISSUES = CONFIG.reports ? await api(`issues?select=*&board=eq.${B}&order=created_at.desc&limit=30`) : [];
+  } else {
+    const db = local();
+    READINGS = db.readings.filter(r => r.day >= since); ISSUES = db.issues.slice().reverse();
+  }
+}
+async function addReading(row) {
+  row = Object.assign({ board: CONFIG.board, day: today() }, row);
+  if (MODE !== "cloud") { const db = local(); db.readings.push(Object.assign({ created_at: new Date().toISOString() }, row)); saveLocal(db); return; }
+  await api("readings", { method: "POST", headers: headers({ Prefer: "return=minimal" }), body: JSON.stringify(row) });
+}
+async function addIssue(row) {
+  row = Object.assign({ board: CONFIG.board }, row);
+  if (MODE !== "cloud") { const db = local(); const it = Object.assign({ id: db.seq++, status: "待裁示", created_at: new Date().toISOString() }, row); db.issues.push(it); saveLocal(db); return it; }
+  const r = await api("issues", { method: "POST", headers: headers({ Prefer: "return=representation" }), body: JSON.stringify(row) });
+  return r[0];
+}
+async function decide(id, decision, note) {
+  const patch = { status: "已裁示", decision, decision_note: note || "", decided_at: new Date().toISOString() };
+  if (MODE !== "cloud") { const db = local(); Object.assign(db.issues.find(x => x.id === id), patch); saveLocal(db); return; }
+  await api(`issues?id=eq.${id}&board=eq.${B}`, { method: "PATCH", headers: headers({ Prefer: "return=minimal" }), body: JSON.stringify(patch) });
+}
+
+/* ---------- 範例數字（寫在網頁裡，每台裝置都一樣）與燈號 ---------- */
+function sample(m, i, day) {
+  const n = Math.round(new Date(day + "T12:00:00").getTime() / 864e5);
+  const gap = Math.abs(m.target - m.red), k = 0.35 + 0.45 * Math.sin(n * 1.7 + i * 2.1);
+  return Math.round((m.better === "low" ? m.target + gap * k : m.target - gap * k) * 10) / 10;
+}
+function series(m, i) { // 最近 14 天：有人回報就用回報的（當天最後一筆），沒有就用範例數字
+  const out = [];
+  for (let d = 13; d >= 0; d--) {
+    const day = daysAgo(d), rs = READINGS.filter(r => r.metric === m.id && r.day === day);
+    out.push(rs.length ? Object.assign({ real: true }, rs[rs.length - 1]) : { day, value: sample(m, i, day), real: false });
+  }
+  return out;
+}
+function lamp(m, v) {
+  const hi = m.better !== "low";
+  if (hi ? v < m.red : v > m.red) return "red";
+  if (hi ? v < m.target : v > m.target) return "yellow";
+  return "green";
+}
+const LAMP = { red: "紅燈", yellow: "黃燈", green: "綠燈" };
+function spark(m, s) {
+  const vals = s.map(r => Number(r.value)).concat([m.red, m.target]);
+  const lo = Math.min(...vals), hi = Math.max(...vals), W = 300, H = 54, p = 4;
+  const x = i => p + i * (W - 2 * p) / (s.length - 1), y = v => H - p - (v - lo) / ((hi - lo) || 1) * (H - 2 * p);
+  const pts = s.map((r, i) => x(i).toFixed(1) + "," + y(r.value).toFixed(1)).join(" ");
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="最近 14 天">
+<line x1="0" x2="${W}" y1="${y(m.red)}" y2="${y(m.red)}" stroke="#d93a3a" stroke-dasharray="4 4" stroke-width="1"/>
+<line x1="0" x2="${W}" y1="${y(m.target)}" y2="${y(m.target)}" stroke="#22a06b" stroke-dasharray="4 4" stroke-width="1"/>
+<polyline points="${pts}" fill="none" stroke="#1f3a5f" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="${x(s.length - 1)}" cy="${y(s[s.length - 1].value)}" r="4.5" fill="${s[s.length - 1].real ? "#d93a3a" : "#1f3a5f"}"/></svg>`;
+}
+
+/* ---------- 畫面 ---------- */
+function home() {
+  let reds = 0;
+  const cards = CONFIG.metrics.map((m, i) => {
+    const s = series(m, i), cur = s[13], v = Number(cur.value), L = lamp(m, v), diff = v - Number(s[12].value);
+    if (L === "red") reds++;
+    return `<div class="card ${L}"><div class="top"><span>${esc(m.name)}</span><span class="lamp">${LAMP[L]}</span></div>
+<div class="val">${fmt(v)}<small>${esc(m.unit)}</small></div>
+${cur.real ? `<div class="meta who">${esc(cur.reporter || "")} ${hhmm(cur.created_at)} 回報</div>` : `<div class="meta">今天還沒有人回報（顯示範例數字）</div>`}
+<div class="meta">目標 ${fmt(m.target)}${esc(m.unit)}　紅燈：${m.better === "low" ? "高於" : "低於"} ${fmt(m.red)}${esc(m.unit)}　比昨天 ${diff >= 0 ? "+" : ""}${fmt(diff)}</div>
+${spark(m, s)}</div>`;
+  }).join("");
+  const pending = ISSUES.filter(i => i.status !== "已裁示");
+  const sum = `<div class="summary ${reds ? "bad" : ""}">${reds ? `今天有 ${reds} 個紅燈` : "今天沒有紅燈"}${CONFIG.reports && pending.length ? `，${pending.length} 件待你裁示` : ""}
+<div class="sub">虛線：綠＝目標、紅＝紅燈線。沒人回報的日子顯示範例數字。每 10 秒自動更新。</div></div>`;
+  let iss = "";
+  if (CONFIG.reports) {
+    iss = `<h2>待裁示（${pending.length}）</h2>` + (pending.length ? pending.map(issueCard).join("") : `<p class="note">目前沒有待裁示的事。主管掃 QR 的「主管回報」就會出現在這裡。</p>`);
+    const done = ISSUES.filter(i => i.status === "已裁示").slice(0, 5);
+    if (done.length) iss += `<h2>最近裁示</h2>` + done.map(issueCard).join("");
+  }
+  $("#app").innerHTML = sum + cards + iss;
+}
+function issueCard(i) {
+  const done = i.status === "已裁示";
+  return `<div class="issue ${done ? "done" : ""}"><h3>${esc(i.title)}</h3>
+<p><b>發生什麼事：</b>${esc(i.what)}</p><p><b>影響多大：</b>${esc(i.impact)}</p><p><b>要你決定：</b>${esc(i.ask)}</p>
+<p class="who">${esc(i.reporter)}｜希望回覆：${esc(i.due || "盡快")}｜${new Date(i.created_at).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</p>
+${done ? `<p><b>裁示：${esc(i.decision)}</b>${i.decision_note ? "　" + esc(i.decision_note) : ""}</p>` :
+    `<div class="btns"><button class="b-yes" onclick="onDecide(${i.id},'同意')">同意</button><button class="b-no" onclick="onDecide(${i.id},'不同意')">不同意</button><button class="b-talk" onclick="onDecide(${i.id},'再談')">再談</button></div>`}</div>`;
+}
+async function onDecide(id, d) {
+  const note = prompt(`裁示：${d}\n要補一句話嗎？（可留空）`, "");
+  if (note === null) return;
+  try { await decide(id, d, note); toast("已送出裁示：" + d); refresh(); } catch (err) { toast("送出失敗：" + err.message); }
+}
+function input() {
+  const opts = CONFIG.metrics.map(m => `<option value="${m.id}">${esc(m.name)}（${esc(m.unit)}）</option>`).join("");
+  $("#app").innerHTML = `<form id="f"><label>哪一個數字</label><select name="metric">${opts}</select>
+<label>今天的數值</label><input name="value" type="number" inputmode="decimal" step="any" required>
+<label>你的名字</label><input name="reporter" required maxlength="40" placeholder="例：陳經理">
+<button class="primary">送出</button><p class="note" id="where"></p></form>`;
+  $("#where").textContent = MODE === "cloud" ? "送出後存進雲端資料庫，董事長的看板 10 秒內更新。" : "注意：現在還沒接雲端資料庫，送出的數字只存在這支手機（這台電腦）。";
+  const saved = store.get("board-name"); if (saved) $("#f").reporter.value = saved;
+  $("#f").onsubmit = async e => {
+    e.preventDefault(); const f = e.target;
+    store.set("board-name", f.reporter.value);
+    try { await addReading({ metric: f.metric.value, value: Number(f.value.value), reporter: f.reporter.value }); toast(MODE === "cloud" ? "已送出，謝謝！" : "已存在這支手機（還沒接雲端）"); f.value.value = ""; }
+    catch (err) { toast("送出失敗：" + err.message); }
+  };
+}
+function report() {
+  const mine = JSON.parse(store.get("board-mine:" + CONFIG.board) || "[]");
+  const my = ISSUES.filter(i => mine.includes(i.id));
+  $("#app").innerHTML = `<form id="f"><label>你的名字</label><input name="reporter" required maxlength="40" placeholder="例：業務部 陳經理">
+<label>一句話主旨</label><input name="title" required maxlength="80" placeholder="例：大客戶要求降價 5%">
+<label>發生什麼事</label><textarea name="what" required></textarea>
+<label>影響多大（金額、客戶、時程）</label><textarea name="impact" required></textarea>
+<label>要董事長決定什麼</label><textarea name="ask" required placeholder="例：要不要接受降價？"></textarea>
+<label>什麼時候要答案</label><input name="due" maxlength="60" placeholder="例：週五中午前">
+<button class="primary">送出回報</button><p class="note">送出後，重新整理這一頁就看得到董事長的裁示。</p></form>
+<h2>我回報過的事</h2>${my.length ? my.map(issueCard).join("").replace(/<div class="btns">[\s\S]*?<\/div>/g, "<p class='note'>等待裁示中⋯</p>") : "<p class='note'>還沒有。</p>"}`;
+  const saved = store.get("board-name"); if (saved) $("#f").reporter.value = saved;
+  $("#f").onsubmit = async e => {
+    e.preventDefault(); const f = e.target, row = {};
+    ["reporter", "title", "what", "impact", "ask", "due"].forEach(k => row[k] = f[k].value);
+    store.set("board-name", row.reporter);
+    try { const it = await addIssue(row); mine.push(it.id); store.set("board-mine:" + CONFIG.board, JSON.stringify(mine)); toast("已送出，董事長手機會看到"); await refresh(); report(); }
+    catch (err) { toast("送出失敗：" + err.message); }
+  };
+}
+
+/* ---------- QR、分頁列、提示 ---------- */
+const BASE = location.href.split(/[?#]/)[0];
+const QRS = () => [["看板本身", BASE], ["回報數字", BASE + "?view=input"]].concat(CONFIG.reports ? [["主管回報", BASE + "?view=report"]] : []);
+const QRHINT = {
+  local: ["#fde8e8", "這是<b>你電腦裡的檔案位置</b>，手機掃了打不開。要放上網才行。"],
+  web: ["#fff3cd", "大家都打得開；但現在回報的數字<b>只存在對方的手機</b>，你的看板看不到。"],
+  cloud: ["#dff5e9", "回報會存進<b>雲端資料庫</b>，你的看板 10 秒內更新。"]
+};
+function showQR(k) {
+  const list = QRS(); k = k || 0;
+  $("#qrTabs").innerHTML = list.map((q, i) => `<button type="button" class="${i === k ? "on" : ""}" onclick="showQR(${i})">${q[0]}</button>`).join("");
+  const url = list[k][1];
+  const real = /^(https?|file):/.test(url) && url.length < 600;
+  if (window.qrcode && real) { const q = qrcode(0, "M"); q.addData(url); q.make(); $("#qrImg").src = q.createDataURL(8, 2); $("#qrImg").hidden = false; }
+  else $("#qrImg").hidden = true;
+  $("#qrUrl").textContent = real ? url : "這是 AI App 裡的預覽畫面，沒有真正的網址：請用電腦的瀏覽器打開 index.html 再按 QR。";
+  const h = QRHINT[MODE]; $("#qrHint").style.background = h[0]; $("#qrHint").innerHTML = h[1];
+  $("#modal").style.display = "flex";
+}
+function closeQR() { $("#modal").style.display = "none"; }
+function tabbar() {
+  const pend = ISSUES.filter(i => i.status !== "已裁示").length;
+  const tabs = [["home", "📊", "看板"], ["input", "✏️", "回報數字"]].concat(CONFIG.reports ? [["report", "📝", "主管回報"]] : []);
+  $("#tabbar").innerHTML = tabs.map(t => `<a href="?view=${t[0]}" class="${VIEW === t[0] ? "on" : ""}"><b>${t[1]}</b>${t[2]}${t[0] === "home" && pend ? `<span class="badge">${pend}</span>` : ""}</a>`).join("");
+}
+let tt; function toast(t) { const el = $("#toast"); el.textContent = t; el.style.display = "block"; clearTimeout(tt); tt = setTimeout(() => el.style.display = "none", 2600); }
+
+async function refresh() {
+  try {
+    await load();
+    if (VIEW === "home") home();
+    $("#updated").textContent = "更新於 " + new Date().toLocaleTimeString("zh-TW") + "｜第 " + APP_VERSION + " 版";
+    tabbar();
+  } catch (err) { $("#updated").textContent = "讀取失敗：" + err.message; }
+}
+
+/* ---------- 自動換新版：每 30 秒看一次網站上的 index.html 版本號和 config.json ---------- */
+async function checkVersion() {
+  if (LOCAL_ONLY) return;
+  try {
+    const txt = await (await fetch(location.pathname + "?vcheck=" + Date.now(), { cache: "no-store" })).text();
+    const m = txt.match(/APP_VERSION\s*=\s*"([^"]+)"/);
+    const r = await fetch("config.json?vcheck=" + Date.now(), { cache: "no-store" });
+    const cfg = r.ok ? await r.text() : "";
+    const newVer = m && m[1] !== APP_VERSION, newCfg = cfg !== CFG_TEXT;
+    if (newVer || newCfg) {
+      toast(newVer ? "有新版（第 " + m[1] + " 版），3 秒後自動更新⋯" : "已接上雲端資料庫，3 秒後自動更新⋯");
+      setTimeout(() => { const p = new URLSearchParams(location.search); p.set("v", (m ? m[1] : APP_VERSION) + "-" + Date.now().toString(36)); location.replace(location.pathname + "?" + p); }, 3000);
+    }
+  } catch (e) {}
+}
+
+/* ---------- 啟動 ---------- */
+(async function start() {
+  document.title = CONFIG.company + "經營看板";
+  $("#title").firstChild.textContent = CONFIG.company + "經營看板";
+  $("#qrBtn").onclick = () => showQR(0);
+  // 主畫面圖示（iOS 用 PNG）：用公司名稱第一個字畫一張
+  const c = document.createElement("canvas"); c.width = c.height = 180; const g = c.getContext("2d");
+  g.fillStyle = "#1f3a5f"; g.fillRect(0, 0, 180, 180); g.fillStyle = "#fff"; g.font = "bold 110px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(CONFIG.company.slice(0, 1), 90, 96);
+  const l = document.createElement("link"); l.rel = "apple-touch-icon"; l.href = c.toDataURL("image/png"); document.head.appendChild(l);
+  MODE = await loadConfig();
+  const md = MODES[MODE]; $("#mode").className = "mode " + MODE;
+  $("#mode").innerHTML = `<i>${md.icon}</i><div><b>${md.title}</b>　${md.text}</div>`;
+  await refresh();
+  if (VIEW === "input") input();
+  if (VIEW === "report" && CONFIG.reports) report();
+  setInterval(() => { if (VIEW === "home") refresh(); }, 10000);
+  setInterval(checkVersion, 30000);
+})();
+</script>
+</body>
+</html>

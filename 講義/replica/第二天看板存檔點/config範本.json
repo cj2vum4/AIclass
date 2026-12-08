@@ -1,0 +1,4 @@
+{
+  "supabaseUrl": "https://你的專案代號.supabase.co",
+  "supabaseKey": "sb_publishable_你的Publishable key"
+}
