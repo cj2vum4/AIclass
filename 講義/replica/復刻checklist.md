@@ -28,10 +28,10 @@
 - [ ] 在這個窗格裡本人登入 GitHub（沒有帳號先到 github.com/signup 註冊）。Claude 與 Codex 的登入是分開的。
 - [ ] 本人到 supabase.com 註冊並登入，按「New project」建一個免費專案（名稱例如 aiclass-board，區域選離台灣近的 Tokyo 或 Singapore；資料庫密碼自己保存，不要給 AI）。
 - [ ] 左側「SQL Editor」→ 新增查詢 → 貼上復刻包「第二天資料庫/建立資料表.sql」的全部內容 → Run。
-- [ ] 到專案的 API 金鑰設定頁（Project Settings → API Keys，或首頁的「Connect」）複製兩樣：Project URL、Publishable key（sb_publishable_ 開頭）。填進第二天講義「討論 1」下方的兩個黃色欄位。
+- [ ] 按專案頁上方的「Connect」（或左側 Settings → API Keys）複製兩樣：Project URL（https://….supabase.co）、Publishable key（sb_publishable_ 開頭）。填進第二天講義「討論 1」下方的兩個黃色欄位。
 - [ ] 準備：ChatGPT 帳號（任務二畫貼圖）、在 creator.line.me 用 LINE 帳號填好創作者資料（任務二送審）、Google 帳號打開過 flow.google.com（任務五）。
 - [ ] 找一位同事當「主管」，用他的手機回報數字與議題（任務一階段二、三與任務三要用）。
 
 ## 做完後
-- [ ] 做完後：第一天的每日提醒（Apps Script 觸發）不用了就停掉；Supabase 免費專案 7 天沒用會自動暫停，要用時到後台按 Restore。
+- [ ] 做完後：第一天的每日提醒（Apps Script 觸發）不用了就停掉；Supabase 免費專案 7 天沒用會自動暫停，要用時登入 Supabase 後台按「Resume project」。
 - [ ] 交接紀錄.csv 每個任務填了：成果網址、通過／待查／未測、下一步。
