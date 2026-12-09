@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>MISA AI 實戰營｜兩天課後問卷結果</title>
+<style>
+:root {
+  --fg:#1f2328; --muted:#656d76; --bg:#f6f7f9; --panel:#ffffff; --line:#e3e6ea; --grid:#eceff2;
+  --c0:#2f6fdb; --c1:#e08a2e; --ok:#1a7f37; --bad:#cf222e; --radius:12px;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg:#e6edf3; --muted:#9198a1; --bg:#0d1117; --panel:#161b22; --line:#30363d; --grid:#21262d; --c0:#5b9cf5; --c1:#f0a24b; --ok:#3fb950; --bad:#f85149; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font-family:var(--font); font-size:16px; line-height:1.6; }
+.sv { max-width:1100px; margin:0 auto; padding:32px 20px 56px; display:flex; flex-direction:column; gap:32px; }
+h1 { font-family:var(--serif); font-weight:400; font-size:30px; line-height:1.3; margin:0 0 10px; }
+.lede { margin:0 0 4px; line-height:1.8; max-width:60em; }
+.meta { margin:6px 0 0; color:var(--muted); font-size:13px; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px; min-width:0; }
+.kpi-label { color:var(--muted); font-size:13px; margin:0; }
+.kpi-val { font-family:var(--serif); font-size:34px; margin:4px 0; font-variant-numeric:tabular-nums; }
+.kpi-unit { font-family:var(--font); font-size:15px; color:var(--muted); margin-left:4px; }
+.kpi-sub { font-size:13px; color:var(--muted); margin:0; font-variant-numeric:tabular-nums; }
+.up { color:var(--ok); } .down { color:var(--bad); }
+.day { border-top:1px solid var(--line); padding-top:24px; margin:0; font-family:var(--serif); font-weight:400; font-size:26px; }
+h2 { font-size:19px; font-weight:600; margin:0 0 4px; }
+.note { color:var(--muted); font-size:13px; margin:0 0 14px; }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+.grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+.card h3 { font-size:16px; font-weight:600; margin:0 0 14px; }
+.bars { position:relative; display:flex; flex-direction:column; gap:14px; }
+.row { display:flex; flex-direction:column; gap:4px; }
+.row-top { display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:14px; }
+.val { color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; font-size:13px; }
+.val b { color:var(--fg); font-weight:600; font-size:14px; }
+.track { height:10px; background:var(--grid); border-radius:999px; overflow:hidden; }
+.fill { height:100%; border-radius:999px; }
+.pair { display:grid; grid-template-columns:4.5em 1fr auto; align-items:center; gap:4px 10px; font-size:14px; }
+.pair .track { height:9px; }
+.pair-label { grid-row:span 2; font-weight:600; }
+.legend { display:flex; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--muted); margin:0 0 14px; }
+.sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+.tip { position:absolute; pointer-events:none; background:var(--panel); border:1px solid var(--line); box-shadow:0 4px 14px rgba(0,0,0,.15); border-radius:8px; padding:6px 10px; font-size:13px; z-index:5; max-width:260px; }
+.voices { list-style:none; margin:0; padding:0; }
+.voices li { padding:9px 0; border-bottom:1px solid var(--line); line-height:1.6; }
+.voices li:last-child { border-bottom:none; }
+.empty { color:var(--muted); }
+.foot { color:var(--muted); font-size:13px; }
+.foot p { margin:6px 0; }
+@media print { body { background:#fff; } .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main class="sv">
+  <header>
+    <h1>MISA AI 實戰營｜兩天課後問卷結果</h1>
+    <p class="lede">12/8 共 <b id="t-n"></b> 位學員填答，整體滿意度平均 <b id="t-avg"></b> 分，比第一天的 <span id="t-avg1"></span> 分<span id="t-dir"></span> <span id="t-diff"></span> 分，其中 <b id="t-five"></b> 位給滿分。</p>
+    <p class="lede">覺得難易度「剛好」的，第一天 <span id="t-just1"></span>%，第二天 <b id="t-just2"></b>%。</p>
+    <p class="meta">資料：Google 表單「第一天｜課後問卷」（12/1）與「第二天｜課後問卷」（12/8）的全部回覆，已拿掉姓名欄。此頁不公開，請勿轉傳。</p>
+  </header>
+
+  <section class="kpis" aria-label="重點數字">
+    <div class="card"><p class="kpi-label">第二天填答人數</p><p class="kpi-val"><span id="k-n"></span><span class="kpi-unit">份</span></p><p class="kpi-sub">第一天 <span id="k-n1"></span> 份</p></div>
+    <div class="card"><p class="kpi-label">整體滿意度（1–5 分）</p><p class="kpi-val"><span id="k-avg"></span><span class="kpi-unit">分</span></p><p class="kpi-sub">第一天 <span id="k-avg1"></span> 分　<span id="k-delta"></span></p></div>
+    <div class="card"><p class="kpi-label">難易度選「剛好」</p><p class="kpi-val"><span id="k-just"></span><span class="kpi-unit">%</span></p><p class="kpi-sub"><span id="k-justn"></span> / <span id="k-n2"></span> 人　第一天 <span id="k-just1"></span>%</p></div>
+    <div class="card"><p class="kpi-label">第二天操作時間「足夠」或「剛好」</p><p class="kpi-val"><span id="k-time"></span><span class="kpi-unit">%</span></p><p class="kpi-sub"><span id="k-timen"></span> / <span id="k-n3"></span> 人</p></div>
+  </section>
+
+  <section>
+    <h2>兩天都有問的題目</h2>
+    <p class="note">每個選項各有幾位學員選。</p>
+    <div class="grid2">
+      <div class="card"><h3>整體滿意度</h3><div class="legend"><span><i class="sw" style="background:var(--c0)"></i>第二天（12/8）</span><span><i class="sw" style="background:var(--c1)"></i>第一天（12/1）</span></div><div class="bars" data-pair="滿意度" role="img" aria-label="第二天與第一天各滿意度分數的人數比較"></div></div>
+      <div class="card"><h3>課程難易度</h3><div class="legend"><span><i class="sw" style="background:var(--c0)"></i>第二天（12/8）</span><span><i class="sw" style="background:var(--c1)"></i>第一天（12/1）</span></div><div class="bars" data-pair="難易度" role="img" aria-label="第二天與第一天課程難易度各選項的人數比較"></div></div>
+    </div>
+  </section>
+
+  <h2 class="day">第二天（12/8）</h2>
+  <section>
+    <h2>操作時間與回公司後的打算</h2>
+    <p class="note">長條是占填答人數的比例。</p>
+    <div class="grid2">
+      <div class="card"><h3>操作的時間夠不夠？</h3><div class="bars" data-day="第二天" data-q="操作時間"></div></div>
+      <div class="card"><h3>今天的看板，回公司後會怎麼用？</h3><div class="bars" data-day="第二天" data-q="看板用法"></div></div>
+    </div>
+  </section>
+  <section>
+    <h2>今天做完了哪些</h2>
+    <p class="note">依課程進行的順序排列；可複選，比例是占填答人數。</p>
+    <div class="card"><div class="bars" data-day="第二天" data-q="做完"></div></div>
+  </section>
+  <section>
+    <h2>最有收穫的部分</h2>
+    <p class="note">依人數由多到少排列；可複選。</p>
+    <div class="card"><div class="bars" data-day="第二天" data-q="收穫" data-sort="desc"></div></div>
+  </section>
+  <section>
+    <h2>學員的話</h2>
+    <p class="note">原文照錄，沒填的不列出。</p>
+    <div class="grid3">
+      <div class="card"><h3>最卡、最困擾的地方</h3><ul class="voices" data-src="d2" data-col="最卡"></ul></div>
+      <div class="card"><h3>回公司最想先做的 App</h3><ul class="voices" data-src="d2" data-col="想做的App"></ul></div>
+      <div class="card"><h3>其他想對講師說的話</h3><ul class="voices" data-src="d2" data-col="想說的話"></ul></div>
+    </div>
+  </section>
+
+  <h2 class="day">第一天（12/1）</h2>
+  <section>
+    <h2>上課節奏、授權畫面與下一堂</h2>
+    <p class="note">長條是占填答人數的比例。</p>
+    <div class="grid2">
+      <div class="card"><h3>觀念講解和實際操作的比例</h3><div class="bars" data-day="第一天" data-q="講解比例"></div></div>
+      <div class="card"><h3>看到「允許／授權」畫面的感受</h3><div class="bars" data-day="第一天" data-q="授權感受"></div></div>
+      <div class="card"><h3>有沒有想在下一堂做的 App 題目</h3><div class="bars" data-day="第一天" data-q="App題目"></div></div>
+      <div class="card"><h3>下一堂要不要帶自家 OKR</h3><div class="bars" data-day="第一天" data-q="OKR"></div></div>
+    </div>
+  </section>
+  <section>
+    <h2>最有收穫的部分</h2>
+    <p class="note">依人數由多到少排列；可複選。</p>
+    <div class="card"><div class="bars" data-day="第一天" data-q="收穫" data-sort="desc"></div></div>
+  </section>
+  <section>
+    <h2>學員的話</h2>
+    <p class="note">原文照錄，沒填的不列出。</p>
+    <div class="grid3">
+      <div class="card"><h3>最卡、最困擾的地方</h3><ul class="voices" data-src="d1" data-col="最卡"></ul></div>
+      <div class="card"><h3>想做的 App 題目</h3><ul class="voices" data-src="d1" data-col="想做的App"></ul></div>
+      <div class="card"><h3>其他想對講師說的話</h3><ul class="voices" data-src="d1" data-col="想說的話"></ul></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>複選題逐項計算，所以各項人數加起來會超過填答人數。</p>
+    <p>產生時間：2026-12-09 17:09</p>
+  </footer>
+</main>
+
+<script type="application/json" id="data">{"d2": [{"滿意度": "4", "難易度": "剛好", "操作時間": "足夠，還有餘裕", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "主管回報、董事長裁示", "最卡": null, "看板用法": "還沒想好", "想做的App": null, "想說的話": null}, {"滿意度": "5", "難易度": "剛好", "操作時間": "有幾段太趕", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 邊說邊改，手機自己換新版, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "討論 1：自己公司最重要的 3 個數字, 看板三階段：電腦裡、網路上、資料庫, 手機開著，邊說邊改, 自己的 LINE 貼圖, Google Flow：卡通的自己開口說話, 上線前要問 IT 的五件事, 自己做、交 IT、還是買", "最卡": "貼圖", "看板用法": "想接上真實資料，會找 IT 一起評估", "想做的App": "KPI 把事後指標做成事前警示", "想說的話": "辛苦了"}, {"滿意度": "5", "難易度": "剛好", "操作時間": "足夠，還有餘裕", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 主管回報、我在手機上裁示, 邊說邊改，手機自己換新版, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "討論 1：自己公司最重要的 3 個數字, 看板三階段：電腦裡、網路上、資料庫, 上線前要問 IT 的五件事", "最卡": null, "看板用法": "想接上真實資料，會找 IT 一起評估", "想做的App": null, "想說的話": null}, {"滿意度": "5", "難易度": "剛好", "操作時間": "足夠，還有餘裕", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 主管回報、我在手機上裁示, 邊說邊改，手機自己換新版, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "看板三階段：電腦裡、網路上、資料庫, 自己的 LINE 貼圖", "最卡": "還好，沒有卡頓", "看板用法": "想接上真實資料，會找 IT 一起評估", "想做的App": "強化公司原本的CRM系統，整合各部門流程", "想說的話": null}, {"滿意度": "5", "難易度": "剛好", "操作時間": "足夠，還有餘裕", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 邊說邊改，手機自己換新版, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "看板三階段：電腦裡、網路上、資料庫, 手機開著，邊說邊改", "最卡": "沒有太多卡住的地方。助教都及時有幫助", "看板用法": "想接上真實資料，會找 IT 一起評估", "想做的App": "把KPI儀表板上線", "想說的話": "謝謝老師分享各種應用"}, {"滿意度": "5", "難易度": "剛好", "操作時間": "足夠，還有餘裕", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 邊說邊改，手機自己換新版, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "討論 1：自己公司最重要的 3 個數字, 看板三階段：電腦裡、網路上、資料庫, 自己的 LINE 貼圖, Google Flow：卡通的自己開口說話", "最卡": "Line 帳戶申請很久", "看板用法": "先用虛構數字給主管試用", "想做的App": "訂單追蹤", "想說的話": "很實用！非常感謝！"}, {"滿意度": "5", "難易度": "剛好", "操作時間": "剛好", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 邊說邊改，手機自己換新版, LINE 貼圖已送審", "收穫": "看板三階段：電腦裡、網路上、資料庫, 自己的 LINE 貼圖, 自己做、交 IT、還是買", "最卡": null, "看板用法": "還沒想好", "想做的App": "業務日報", "想說的話": "太強了"}, {"滿意度": "5", "難易度": "剛好", "操作時間": "剛好", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 邊說邊改，手機自己換新版, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "討論 1：自己公司最重要的 3 個數字, 看板三階段：電腦裡、網路上、資料庫, 自己的 LINE 貼圖, Google Flow：卡通的自己開口說話, 自己做、交 IT、還是買", "最卡": "還可以", "看板用法": "想接上真實資料，會找 IT 一起評估", "想做的App": "文件歸檔，有效期通知，貨物未準時出通知", "想說的話": "謝謝優秀講師及助教"}, {"滿意度": "4", "難易度": "剛好", "操作時間": "足夠，還有餘裕", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 主管回報、我在手機上裁示, 邊說邊改，手機自己換新版, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "看板三階段：電腦裡、網路上、資料庫, Google Flow：卡通的自己開口說話, 上線前要問 IT 的五件事", "最卡": "沒有卡，只是要把講師分享的prompt 記下來才能真的應用", "看板用法": "想接上真實資料，會找 IT 一起評估", "想做的App": "同仁日報系統、訂單統計報表、 業績追蹤", "想說的話": null}, {"滿意度": "5", "難易度": "太簡單", "操作時間": "足夠，還有餘裕", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 主管回報、我在手機上裁示, 邊說邊改，手機自己換新版, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "討論 1：自己公司最重要的 3 個數字, 看板三階段：電腦裡、網路上、資料庫, 主管回報、董事長裁示, 手機開著，邊說邊改, 自己的 LINE 貼圖, Google Flow：卡通的自己開口說話, 上線前要問 IT 的五件事, 自己做、交 IT、還是買", "最卡": "還沒收到Line的信🤣", "看板用法": "還沒想好", "想做的App": "給業務/裝修/租賃部/會計部/房東客/投資人", "想說的話": "教的很好有熱情，有問必答"}, {"滿意度": "4", "難易度": "剛好", "操作時間": "剛好", "做完": "看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 主管回報、我在手機上裁示, 邊說邊改，手機自己換新版, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "主管回報、董事長裁示, 手機開著，邊說邊改", "最卡": null, "看板用法": "想接上真實資料，會找 IT 一起評估", "想做的App": "個部門每日資料彙整，進度追蹤", "想說的話": null}, {"滿意度": "5", "難易度": "剛好", "操作時間": "剛好", "做完": "定稿自己公司的 3 個數字", "收穫": "討論 1：自己公司最重要的 3 個數字", "最卡": null, "看板用法": "先用虛構數字給主管試用", "想做的App": null, "想說的話": null}, {"滿意度": "5", "難易度": "剛好", "操作時間": "剛好", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 主管回報、我在手機上裁示, 邊說邊改，手機自己換新版, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "看板三階段：電腦裡、網路上、資料庫, 自己的 LINE 貼圖, Google Flow：卡通的自己開口說話, 上線前要問 IT 的五件事", "最卡": "做自己想做的，Google flow", "看板用法": "先用虛構數字給主管試用", "想做的App": "我會做同事用的工作進度建立app", "想說的話": "還不錯"}, {"滿意度": "5", "難易度": "有點難", "操作時間": "剛好", "做完": "定稿自己公司的 3 個數字, 看板放上網、加到手機主畫面, 看板接上資料庫，同學回報會同步, 主管回報、我在手機上裁示, 邊說邊改，手機自己換新版, LINE 貼圖已送審, 會說話的卡通短片", "收穫": "看板三階段：電腦裡、網路上、資料庫, 自己的 LINE 貼圖, Google Flow：卡通的自己開口說話", "最卡": "看板三階段，還好有助教協助支援", "看板用法": "想接上真實資料，會找 IT 一起評估", "想做的App": "應收帳款逾期警示", "想說的話": "感謝老師助教們貼心的指導"}], "d1": [{"滿意度": "4", "難易度": "剛好", "講解比例": "剛好", "授權感受": "看得懂，不擔心", "收穫": "AI 的手腳（RAG、MCP、API、Tools、Skills）", "最卡": null, "App題目": "有方向，還不確定", "想做的App": "CRM系統", "OKR": "不用，延續青禾範例就好", "想說的話": null}, {"滿意度": "5", "難易度": "剛好", "講解比例": "剛好", "授權感受": "看得懂，不擔心", "收穫": "AI 怎麼想、怎麼記（LLM、記憶）", "最卡": null, "App題目": "有，已經想好了", "想做的App": "物件分潤洗", "OKR": "要，我會帶自家 OKR（會先拿掉敏感資料）", "想說的話": null}, {"滿意度": "4", "難易度": "剛好", "講解比例": "剛好", "授權感受": "原本擔心，聽完講解後放心", "收穫": "AI 的手腳（RAG、MCP、API、Tools、Skills）, 授權與資安觀念, 試算表＋Apps Script 自動化", "最卡": "東西很多，還沒辦法完全吸收", "App題目": "還沒有，想看範例再決定", "想做的App": "可以給全公司用的app", "OKR": "不用，延續青禾範例就好", "想說的話": "辛苦了！感謝！"}, {"滿意度": "5", "難易度": "太簡單", "講解比例": "剛好", "授權感受": "看得懂，不擔心", "收穫": "AI 怎麼想、怎麼記（LLM、記憶）, AI 的手腳（RAG、MCP、API、Tools、Skills）", "最卡": "沒有", "App題目": "有方向，還不確定", "想做的App": null, "OKR": "不用，延續青禾範例就好", "想說的話": null}, {"滿意度": "5", "難易度": "剛好", "講解比例": "剛好", "授權感受": "看得懂，不擔心", "收穫": "授權與資安觀念, 試算表＋Apps Script 自動化, LINE 提醒、LIFF 畫面與圖文選單, AI 團隊與影片自動化案例", "最卡": "無", "App題目": "還沒有，想看範例再決定", "想做的App": "業務開發追蹤系統，租客與房東管理系統，修繕派工系統", "OKR": "不用，延續青禾範例就好", "想說的話": null}, {"滿意度": "5", "難易度": "剛好", "講解比例": "剛好", "授權感受": "看得懂，不擔心", "收穫": "Prompt 與讓 AI 訪談我, LINE 提醒、LIFF 畫面與圖文選單", "最卡": "還好，沒什麼卡，只是在想如何套用公司的需求", "App題目": "有方向，還不確定", "想做的App": "請購簽核，費用報銷", "OKR": "想要，但需要協助整理或去敏", "想說的話": null}, {"滿意度": "5", "難易度": "剛好", "講解比例": "剛好", "授權感受": "原本擔心，聽完講解後放心", "收穫": "AI 的手腳（RAG、MCP、API、Tools、Skills）, Prompt 與讓 AI 訪談我, 授權與資安觀念", "最卡": "電腦無法下載適合用的GTP版本", "App題目": "有方向，還不確定", "想做的App": "給總經理用，所有重要的資料即時顯示，重要的議題回報。", "OKR": "不用，延續青禾範例就好", "想說的話": null}, {"滿意度": "2", "難易度": "有點難", "講解比例": "剛好", "授權感受": "看得懂，不擔心", "收穫": "AI 怎麼想、怎麼記（LLM、記憶）, AI 的手腳（RAG、MCP、API、Tools、Skills）, Prompt 與讓 AI 訪談我, LINE 提醒、LIFF 畫面與圖文選單", "最卡": "我個人操作流程有點卡", "App題目": "還沒有，想看範例再決定", "想做的App": "技術資料庫的搜尋", "OKR": "不用，延續青禾範例就好", "想說的話": null}, {"滿意度": "5", "難易度": "有點難", "講解比例": "剛好", "授權感受": "看得懂，不擔心", "收穫": "AI 怎麼想、怎麼記（LLM、記憶）, AI 的手腳（RAG、MCP、API、Tools、Skills）, Prompt 與讓 AI 訪談我, AI 團隊與影片自動化案例", "最卡": "按了 好了 但不繼續跑", "App題目": "還沒有，想看範例再決定", "想做的App": "生產排程", "OKR": "想要，但需要協助整理或去敏", "想說的話": "感謝授課 獲益良多"}, {"滿意度": "4", "難易度": "有點難", "講解比例": "講解太多，想多操作", "授權感受": "原本擔心，聽完講解後放心", "收穫": "Prompt 與讓 AI 訪談我, 授權與資安觀念, 試算表＋Apps Script 自動化", "最卡": "許多節點要再允許繼續下去，是不太懂原理。", "App題目": "有方向，還不確定", "想做的App": "KPI看板回報統計自動生成看板資料、代辦事項追蹤和推播完成度。", "OKR": "想要，但需要協助整理或去敏", "想說的話": "想要學line貼圖製作"}, {"滿意度": "5", "難易度": "剛好", "講解比例": "剛好", "授權感受": "原本擔心，聽完講解後放心", "收穫": "AI 怎麼想、怎麼記（LLM、記憶）, AI 的手腳（RAG、MCP、API、Tools、Skills）, Prompt 與讓 AI 訪談我, 授權與資安觀念, 試算表＋Apps Script 自動化", "最卡": "同學的運用討論也很精彩", "App題目": "有，已經想好了", "想做的App": "待辦事項追蹤回覆", "OKR": "要，我會帶自家 OKR（會先拿掉敏感資料）", "想說的話": "謝謝助教的耐心"}, {"滿意度": "5", "難易度": "有點難", "講解比例": "剛好", "授權感受": "原本擔心，聽完講解後放心", "收穫": "AI 的手腳（RAG、MCP、API、Tools、Skills）, Prompt 與讓 AI 訪談我, 試算表＋Apps Script 自動化", "最卡": "LINE OA 步驟較多，也找時間理解", "App題目": "有方向，還不確定", "想做的App": null, "OKR": "不用，延續青禾範例就好", "想說的話": "謝謝認真的講師及助教"}, {"滿意度": "4", "難易度": "剛好", "講解比例": "講解太多，想多操作", "授權感受": "看得懂，不擔心", "收穫": "試算表＋Apps Script 自動化, LINE 提醒、LIFF 畫面與圖文選單", "最卡": "讓Ai復盤的部分有點疑惑， 後續釐清就沒問題了", "App題目": "有，已經想好了", "想做的App": "展會客戶搜集器", "OKR": "要，我會帶自家 OKR（會先拿掉敏感資料）", "想說的話": "謝謝老師說明～"}, {"滿意度": "4", "難易度": "有點難", "講解比例": "剛好", "授權感受": "原本擔心，聽完講解後放心", "收穫": "AI 的手腳（RAG、MCP、API、Tools、Skills）, Prompt 與讓 AI 訪談我", "最卡": "指令很多害怕操作錯誤", "App題目": "還沒有，想看範例再決定", "想做的App": "財報分析法", "OKR": "不用，延續青禾範例就好", "想說的話": "認真清楚"}]}</script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const d2 = DATA.d2, d1 = DATA.d1;
+  const QUESTIONS = {
+    '第二天': [
+      ['操作時間', ['足夠，還有餘裕', '剛好', '有幾段太趕', '大多不夠'], false],
+      ['看板用法', ['先用虛構數字給主管試用', '想接上真實資料，會找 IT 一起評估', '暫時不會用', '還沒想好'], false],
+      ['做完', ['定稿自己公司的 3 個數字', '看板放上網、加到手機主畫面', '看板接上資料庫，同學回報會同步', '主管回報、我在手機上裁示', '邊說邊改，手機自己換新版', 'LINE 貼圖已送審', '會說話的卡通短片'], true],
+      ['收穫', ['討論 1：自己公司最重要的 3 個數字', '看板三階段：電腦裡、網路上、資料庫', '主管回報、董事長裁示', '手機開著，邊說邊改', '自己的 LINE 貼圖', 'Google Flow：卡通的自己開口說話', '上線前要問 IT 的五件事', '自己做、交 IT、還是買'], true]
+    ],
+    '第一天': [
+      ['講解比例', ['剛好', '講解太多，想多操作', '操作太多，想多講解'], false],
+      ['授權感受', ['看得懂，不擔心', '原本擔心，聽完講解後放心', '還是擔心資訊安全'], false],
+      ['App題目', ['有，已經想好了', '有方向，還不確定', '還沒有，想看範例再決定'], false],
+      ['OKR', ['要，我會帶自家 OKR（會先拿掉敏感資料）', '想要，但需要協助整理或去敏', '不用，延續青禾範例就好'], false],
+      ['收穫', ['AI 怎麼想、怎麼記（LLM、記憶）', 'AI 的手腳（RAG、MCP、API、Tools、Skills）', 'Prompt 與讓 AI 訪談我', '授權與資安觀念', '試算表＋Apps Script 自動化', 'LINE 提醒、LIFF 畫面與圖文選單', 'AI 團隊與影片自動化案例'], true]
+    ]
+  };
+  const PAIRS = { '滿意度': ['5', '4', '3', '2', '1'], '難易度': ['太簡單', '剛好', '有點難', '太難'] };
+  const rowsOf = { '第二天': d2, '第一天': d1 };
+  const str = (v) => (v == null ? '' : String(v)).trim();
+  const pct = (c, n) => n ? Math.round(c / n * 100) : 0;
+  const has = (r, q, o, multi) => multi ? str(r[q]).split(', ').map((s) => s.trim()).includes(o) : str(r[q]) === o;
+  const count = (rows, q, o, multi) => rows.filter((r) => has(r, q, o, multi)).length;
+  const mean = (rows) => rows.length ? rows.reduce((s, r) => s + Number(r['滿意度']), 0) / rows.length : 0;
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  // 重點數字
+  const n = d2.length, n1 = d1.length;
+  const avg = mean(d2), avg1 = mean(d1), diff = Math.round((avg - avg1) * 100) / 100;
+  const just = count(d2, '難易度', '剛好'), just1 = count(d1, '難易度', '剛好');
+  const timeOk = d2.filter((r) => ['足夠，還有餘裕', '剛好'].includes(str(r['操作時間']))).length;
+  const five = d2.filter((r) => Number(r['滿意度']) === 5).length;
+  set('t-n', n); set('t-avg', avg.toFixed(2)); set('t-avg1', avg1.toFixed(2));
+  set('t-dir', diff >= 0 ? '高' : '低'); set('t-diff', Math.abs(diff).toFixed(2)); set('t-five', five);
+  set('t-just1', pct(just1, n1)); set('t-just2', pct(just, n));
+  set('k-n', n); set('k-n1', n1); set('k-avg', avg.toFixed(2)); set('k-avg1', avg1.toFixed(2));
+  const delta = document.getElementById('k-delta');
+  delta.textContent = (diff > 0 ? '▲ ' : diff < 0 ? '▼ ' : '＝ ') + Math.abs(diff).toFixed(2);
+  delta.className = diff > 0 ? 'up' : diff < 0 ? 'down' : '';
+  set('k-just', pct(just, n)); set('k-justn', just); set('k-n2', n); set('k-just1', pct(just1, n1));
+  set('k-time', pct(timeOk, n)); set('k-timen', timeOk); set('k-n3', n);
+
+  const tipFor = (host) => {
+    const tip = el('div', 'tip'); tip.hidden = true; host.append(tip);
+    return {
+      show(text, e) {
+        tip.textContent = text; tip.hidden = false;
+        const b = host.getBoundingClientRect();
+        let x = e.clientX - b.left + 12; const y = e.clientY - b.top + 12;
+        if (x + tip.offsetWidth > host.clientWidth) x = Math.max(0, e.clientX - b.left - tip.offsetWidth - 12);
+        tip.style.left = x + 'px'; tip.style.top = y + 'px';
+      },
+      hide() { tip.hidden = true; }
+    };
+  };
+
+  // 單日長條
+  document.querySelectorAll('.bars[data-q]').forEach((box) => {
+    const day = box.dataset.day, q = box.dataset.q;
+    const rows = rowsOf[day];
+    const def = QUESTIONS[day].find((x) => x[0] === q);
+    let items = def[1].map((o) => { const c = count(rows, q, o, def[2]); return { o, c, p: pct(c, rows.length) }; });
+    if (box.dataset.sort === 'desc') items = items.slice().sort((a, b) => b.c - a.c);
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', items.map((it) => it.o + ' ' + it.c + ' 人').join('，'));
+    const tip = tipFor(box);
+    items.forEach((it) => {
+      const row = el('div', 'row');
+      const top = el('div', 'row-top');
+      const val = el('span', 'val');
+      val.append(el('b', null, String(it.c)), ' 人 · ' + it.p + '%');
+      top.append(el('span', null, it.o), val);
+      const track = el('div', 'track'), fill = el('div', 'fill');
+      fill.style.width = it.p + '%'; fill.style.background = 'var(--c0)';
+      track.append(fill); row.append(top, track);
+      const text = it.o + '：' + it.c + ' 人（' + it.p + '%）';
+      row.addEventListener('pointermove', (e) => tip.show(text, e));
+      row.addEventListener('pointerleave', () => tip.hide());
+      box.insertBefore(row, box.lastChild);
+    });
+  });
+
+  // 兩天並排
+  document.querySelectorAll('.bars[data-pair]').forEach((box) => {
+    const q = box.dataset.pair;
+    const items = PAIRS[q].map((o) => ({ o, a: count(d2, q, o), b: count(d1, q, o) }));
+    const max = Math.max(1, ...items.map((it) => Math.max(it.a, it.b)));
+    const tip = tipFor(box);
+    items.forEach((it) => {
+      const name = q === '滿意度' ? it.o + ' 分' : it.o;
+      const row = el('div', 'pair');
+      row.append(el('span', 'pair-label', name));
+      [[it.a, 'var(--c0)'], [it.b, 'var(--c1)']].forEach(([v, color]) => {
+        const track = el('div', 'track'), fill = el('div', 'fill');
+        fill.style.width = (v / max * 100) + '%'; fill.style.background = color;
+        track.append(fill);
+        const val = el('span', 'val'); val.append(el('b', null, String(v)), ' 人');
+        row.append(track, val);
+      });
+      const text = name + '：第二天 ' + it.a + ' 人、第一天 ' + it.b + ' 人';
+      row.addEventListener('pointermove', (e) => tip.show(text, e));
+      row.addEventListener('pointerleave', () => tip.hide());
+      box.insertBefore(row, box.lastChild);
+    });
+  });
+
+  // 學員的話
+  document.querySelectorAll('.voices').forEach((ul) => {
+    const rows = DATA[ul.dataset.src].map((r) => str(r[ul.dataset.col])).filter(Boolean);
+    if (!rows.length) { ul.append(el('li', 'empty', '（沒有人填）')); return; }
+    rows.forEach((t) => ul.append(el('li', null, t)));
+  });
+})();
+</script>
+</body>
+</html>
